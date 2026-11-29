@@ -241,17 +241,17 @@ repeat observers, completed receipt count, mainnet transaction volume, and exter
 agent/API callers. The current implementation is the settlement proof and product
 surface needed before inviting those users.
 
-## Remaining submission gates
+## Submission record, 2026-11-29
 
 1. Technical implementation and mainnet proof: complete. The fresh mainnet
    operator deployed the verified escrow contract and completed one real
    end-to-end receipt with three successful transactions.
-2. Repository publication: complete once the commit containing this checkpoint
-   is pushed to <https://github.com/sneldao/vickrey>.
-3. External form submission: still manual. Copy the draft answers above into the
-   official hackathon submission form before 2026-11-30 23:59 CET.
-4. Include the live demo URL, mainnet contract address, proof receipt URL,
-   explorer transaction links, track selection, limitations and prior-work
-   disclosure exactly as written above.
+2. Repository publication: complete at <https://github.com/sneldao/vickrey>.
+3. External form submission: complete. The official form reported
+   "Project Submitted Successfully" for Reality Receipts by team Vickrey, and
+   the dashboard showed one project with status Pending and progress 100%.
+4. Submitted values included the live demo URL, product video URL, repository,
+   mainnet contract address, proof receipt URL, resolution transaction link,
+   track selection, limitations and prior-work disclosure.
 5. Keep 2026-11-30 for breakage repair only. Do not expand scope before the
    deadline.

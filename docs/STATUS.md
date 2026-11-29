@@ -59,9 +59,9 @@ succeeded.
 
 ## Remaining before release
 
-1. Commit and publish the final source, then use [QIE_SUBMISSION.md](QIE_SUBMISSION.md) to complete the external hackathon form before 2026-11-30 23:59 CET.
+1. The external QIE hackathon form was submitted on 2026-11-29; the dashboard showed Reality Receipts by team Vickrey as Pending with progress 100%. Keep the public proof URLs healthy through judging.
 2. Treat Zcash public-testnet anchoring as a future revival task, not a release blocker: it now requires a fresh chain sync, compatible wallet, backup confirmation, funding and memo round-trip. It is deliberately outside the QIE critical path.
-3. Do not broaden scope before the deadline. The mainnet proof is complete; remaining work is packaging, screenshots/video if useful, and breakage repair.
+3. Do not broaden scope before the deadline. The mainnet proof and submission package are complete; remaining work is breakage repair only.
 
 ## Historical record
 

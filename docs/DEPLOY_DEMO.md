@@ -136,6 +136,24 @@ bearer tokens, a localhost-only mutation port, and nginx exposure limited to
    `POST /mainnet/...` is intentionally not exposed. If the mainnet service is
    absent, those routes may return 502/404 but the testnet demo must remain up.
 
+### 2026-11-29 mainnet proof deployment
+
+The current proof service is running with
+`settlement_network=qie_mainnet` and `real_funds=true`. Its escrow contract is
+[`0x7d073fA73c8D3D0be7E28c7aA7A2753329B0438A`](https://mainnet.qie.digital/address/0x7d073fA73c8D3D0be7E28c7aA7A2753329B0438A),
+deployed by transaction
+[`0xc870d1d6f9061184d8638efd5fb3abcf3a38a3d79fc10f190bbf8f7af923ada0`](https://mainnet.qie.digital/tx/0xc870d1d6f9061184d8638efd5fb3abcf3a38a3d79fc10f190bbf8f7af923ada0).
+One controlled proof completed challenge
+`1f09b25e-fcbb-4b88-aa61-d0c119129093`; the public read-only receipt is:
+
+```text
+https://vickrey.144.202.117.160.sslip.io/receipts/?receipts=%2Fmainnet&challenge=1f09b25e-fcbb-4b88-aa61-d0c119129093
+```
+
+The three proof transactions are recorded in [QIE_SUBMISSION.md](QIE_SUBMISSION.md).
+Do not run additional mainnet workflows casually: each terminal accepted or
+rejected verdict moves real escrowed QIE.
+
 ## Logging policy
 
 The receipts API image runs Uvicorn with `--no-access-log`; application

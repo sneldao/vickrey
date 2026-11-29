@@ -165,6 +165,8 @@ testnet demo contract.
 
 **Live demo:** <https://vickrey.144.202.117.160.sslip.io/receipts/>
 
+**Product video:** <https://vickrey.144.202.117.160.sslip.io/reality-receipts-demo.mp4>
+
 **Mainnet contract:** [`0x7d073fA73c8D3D0be7E28c7aA7A2753329B0438A`](https://mainnet.qie.digital/address/0x7d073fA73c8D3D0be7E28c7aA7A2753329B0438A)
 
 **Mainnet proof receipt:** <https://vickrey.144.202.117.160.sslip.io/receipts/?receipts=%2Fmainnet&challenge=1f09b25e-fcbb-4b88-aa61-d0c119129093>

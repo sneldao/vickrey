@@ -12,16 +12,16 @@ scripts are committed.
 
 ## Story
 
-| Time    | Beat                                                        | Visual                                                                         |
-| ------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| 0-12 s  | Agents can crawl the web, but physical facts are outside it | Typographic split-screen and physical-world question cards                     |
-| 12-24 s | A claim becomes a bounded verification task                 | Five-node workflow: claim, remote check, field task, verifier, receipt         |
-| 24-35 s | Sealed evidence is bounded without being blank              | Wax-seal motif, redactions, commitment hash, service receives/does not receive |
-| 35-47 s | QIE carries the economically important state                | Verified escrow contract and lifecycle steps                                   |
-| 47-58 s | Public interactive demo                                     | Real live-demo capture with the mainnet proof panel                            |
-| 58-70 s | Completed mainnet receipt                                   | Real public receipt capture plus three successful chain-event cards            |
-| 70-84 s | Independent verification                                    | Real explorer captures and verifier terminal output                            |
-| 84-99 s | Honest MVP boundaries and close                             | Limitations, then Reality Receipts / QIE closing card                          |
+| Time    | Beat                                                        | Visual                                                                            |
+| ------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| 0-12 s  | Agents can crawl the web, but physical facts are outside it | Typographic split-screen and physical-world question cards                        |
+| 12-24 s | A claim becomes a bounded verification task                 | Five-node workflow: claim, remote check, field task, verifier, receipt            |
+| 24-35 s | Sealed evidence is bounded without being blank              | Wax-seal motif, redactions, commitment hash, service receives/does not receive    |
+| 35-47 s | QIE carries the economically important state                | Verified escrow contract and lifecycle steps                                      |
+| 47-58 s | Public interactive demo                                     | Real live-demo capture with the two-direction mainnet proof panel                 |
+| 58-70 s | Completed mainnet receipt                                   | Real public receipt capture plus three successful chain-event cards               |
+| 70-84 s | Evidence decides the direction                              | Explorer captures, accepted/rejected settlement tags, three-proof verifier output |
+| 84-99 s | Honest MVP boundaries and close                             | Limitations, then Reality Receipts / QIE closing card                             |
 
 ## Rebuild
 

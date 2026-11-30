@@ -9,7 +9,7 @@
   ],
   [
     "02",
-    "The observer seals the observation locally. The service receives a commitment and bounded public metadata — not the raw observation, not precise location."
+    "The observer seals the observation locally. The service receives a commitment and bounded public metadata \u2014 not the raw observation, not precise location."
   ],
   [
     "03",
@@ -21,11 +21,11 @@
   ],
   [
     "05",
-    "And this is the mainnet receipt. Escrow created, evidence submitted, challenge resolved — three successful transactions on chain ID nineteen ninety."
+    "And this is the mainnet receipt. Escrow created, evidence submitted, challenge resolved \u2014 three successful transactions on chain ID nineteen ninety."
   ],
   [
     "06",
-    "The payout transaction moved zero point zero zero one real QIE to the observer. The repository includes an independent verifier script that checks the receipt, events, and final contract state."
+    "Evidence decides which way real QIE moves: accepted pays the observer, rejected refunds the sponsor in the same transaction. An independent verifier checks all three proofs against live chain state."
   ],
   [
     "07",

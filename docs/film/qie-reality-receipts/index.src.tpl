@@ -120,7 +120,7 @@
 <!-- 4 · live demo -->
 <section id="s4" class="scene clip" data-start="46.7" data-duration="11.1" data-track-index="0" style="opacity:0">
   <p class="eyebrow abs" style="left:82px;top:50px">Live public demo · testnet interactive · mainnet proof linked</p>
-  <div class="frame" id="demoFrame" style="left:170px;top:145px;width:1580px;height:800px"><img src="assets/img/live-demo-proof-panel.png" alt="Reality Receipts live demo mainnet proof panel"/></div>
+  <div class="frame" id="demoFrame" style="left:170px;top:200px;width:1580px;height:605px"><img src="assets/img/live-demo-proof-panel.png" alt="Reality Receipts live demo mainnet proof panel"/></div>
   <div class="tag qie" style="left:220px;top:205px">PUBLIC DEMO · HTTP 200</div>
   <div class="tag red" style="right:220px;bottom:150px">REAL MAINNET PROOF PANEL</div>
 </section>
@@ -139,24 +139,23 @@
 
 <!-- 6 · transaction + independent verification -->
 <section id="s6" class="scene clip" data-start="70" data-duration="14" data-track-index="0" style="opacity:0">
-  <p class="eyebrow abs" style="left:82px;top:50px">Verify independently · receipt, RPC events, final contract state</p>
+  <p class="eyebrow abs" style="left:82px;top:50px">Evidence decides the direction · verify independently against live chain state</p>
   <div class="frame" id="txFrame" style="left:80px;top:140px;width:860px;height:436px"><img src="assets/img/mainnet-resolution-tx.png" alt="QIE explorer resolution transaction"/></div>
   <div class="frame" id="contractFrame" style="left:80px;top:612px;width:860px;height:340px"><img src="assets/img/mainnet-contract.png" alt="QIE explorer verified escrow contract"/></div>
   <div class="terminal" style="left:1005px;top:150px;width:840px;height:720px">
     <div class="bar">~/vickrey — independent proof verification</div>
     <pre id="termtext">$ python3 scripts/verify_qie_proof.py
 
-PASS receipt is publicly readable
-PASS receipt has three chain events
-PASS challenge creation transaction succeeded
-PASS evidence transaction succeeded
-PASS resolution transaction succeeded
-PASS resolution paid 0.001 QIE
-PASS final contract state is Resolved
+proof 1: accepted — observer paid 0.001 QIE
+proof 2: rejected — sponsor refunded 0.001 QIE
+proof 3: accepted — distinct claim, repeated
+all transactions, events and contract
+state verified through public mainnet RPC
 
-mainnet proof verified</pre>
+PASS: proofs independently verified (3/3)</pre>
   </div>
-  <div class="tag qie" style="right:1050px;top:205px">0.001 REAL QIE PAID</div>
+  <div class="tag qie" style="right:1050px;top:200px">ACCEPTED · OBSERVER PAID</div>
+  <div class="tag red" style="right:1050px;top:254px">REJECTED · SPONSOR REFUNDED</div>
 </section>
 
 <!-- 7 · limits + close -->

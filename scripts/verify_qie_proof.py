@@ -14,9 +14,11 @@ import sys
 import urllib.request
 from typing import Any
 
-DEFAULT_RECEIPT_URL = (
-    "https://vickrey.144.202.117.160.sslip.io/mainnet/v1/receipts/"
-    "1f09b25e-fcbb-4b88-aa61-d0c119129093"
+RECEIPT_BASE = "https://vickrey.144.202.117.160.sslip.io/mainnet/v1/receipts/"
+DEFAULT_RECEIPT_URLS = (
+    RECEIPT_BASE + "1f09b25e-fcbb-4b88-aa61-d0c119129093",
+    RECEIPT_BASE + "5d5d7847-93e5-458c-af6a-02f48004b41b",
+    RECEIPT_BASE + "0cb0a9a7-f744-4685-be25-de724a83571d",
 )
 DEFAULT_RPC_URL = "https://rpc1mainnet.qie.digital/"
 EXPECTED_CHAIN_ID = 1990
@@ -132,8 +134,18 @@ def verify_receipt_shape(receipt: dict[str, Any]) -> dict[str, dict[str, Any]]:
     require(
         settlement.get("real_funds") is True, "settlement is not marked real_funds=true"
     )
+    operation = settlement.get("operation")
+    verdict_value = (receipt.get("verdict") or {}).get("verdict")
     require(
-        settlement.get("operation") == "payout", "settlement operation is not payout"
+        operation in {"payout", "refund"},
+        f"settlement operation is not payout or refund: {operation}",
+    )
+    require(
+        (operation == "payout") == (verdict_value == "accepted"),
+        "settlement direction is inconsistent with the verdict",
+    )
+    expected_recipient = (
+        EXPECTED_OBSERVER if operation == "payout" else EXPECTED_SPONSOR
     )
     require(settlement.get("status") == "settled", "settlement status is not settled")
     require(
@@ -141,7 +153,7 @@ def verify_receipt_shape(receipt: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "settlement amount is not 0.001 QIE",
     )
     require(
-        same_address(settlement.get("recipient"), EXPECTED_OBSERVER),
+        same_address(settlement.get("recipient"), expected_recipient),
         "settlement recipient mismatch",
     )
     require(
@@ -250,16 +262,26 @@ def verify_resolution(
         topics[2] == uuid_bytes32(submission_id),
         "ChallengeResolved submission id mismatch",
     )
+    verdict_value = receipt["verdict"]["verdict"]
+    expected_resolution = {"accepted": 1, "rejected": 2}.get(verdict_value)
     require(
-        uint_word(data_words[0]) == 1, "ChallengeResolved resolution is not Accepted"
+        expected_resolution is not None,
+        f"unsupported verdict for escrow resolution: {verdict_value}",
+    )
+    expected_paid_to = (
+        EXPECTED_OBSERVER if verdict_value == "accepted" else EXPECTED_SPONSOR
+    )
+    require(
+        uint_word(data_words[0]) == expected_resolution,
+        "ChallengeResolved resolution does not match the verdict",
     )
     require(
         bytes32_hex(data_words[1]) == bytes32_hex(event["event_data"]["proof_hash"]),
         "ChallengeResolved proof hash mismatch",
     )
     require(
-        data_words[2] == address_word(EXPECTED_OBSERVER),
-        "ChallengeResolved payout recipient mismatch",
+        data_words[2] == address_word(expected_paid_to),
+        "ChallengeResolved settlement recipient mismatch",
     )
     require(
         uint_word(data_words[3]) == EXPECTED_AMOUNT_WEI,
@@ -307,7 +329,12 @@ def verify_contract_state(
     require(
         state_words[7] == address_word(EXPECTED_OBSERVER), "contract observer mismatch"
     )
-    require(uint_word(state_words[8]) == 1, "contract resolution is not Accepted")
+    verdict_value = receipt["verdict"]["verdict"]
+    expected_resolution = {"accepted": 1, "rejected": 2}[verdict_value]
+    require(
+        uint_word(state_words[8]) == expected_resolution,
+        "contract resolution does not match the verdict",
+    )
     require(
         bytes32_hex(state_words[9])
         == bytes32_hex(resolution_event["event_data"]["proof_hash"]),
@@ -359,25 +386,38 @@ def verify(receipt_url: str, rpc_url: str) -> list[str]:
         )
 
     verify_contract_state(rpc_url, receipt, events["challenge_resolved"])
+    verdict_label = receipt["verdict"]["verdict"].capitalize()
     messages.append(
-        "current escrow contract state is Resolved/Accepted with matching criteria, commitment, observer, proof hash, and amount"
+        f"current escrow contract state is Resolved/{verdict_label} with matching criteria, commitment, observer, proof hash, and amount"
     )
     return messages
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--receipt-url", default=DEFAULT_RECEIPT_URL)
+    parser.add_argument(
+        "--receipt-url",
+        action="append",
+        dest="receipt_urls",
+        help="public receipt URL to verify; repeatable (defaults to both mainnet proofs)",
+    )
     parser.add_argument("--rpc-url", default=DEFAULT_RPC_URL)
     args = parser.parse_args()
+    receipt_urls = args.receipt_urls or list(DEFAULT_RECEIPT_URLS)
+    verified = 0
     try:
-        messages = verify(args.receipt_url, args.rpc_url)
+        for receipt_url in receipt_urls:
+            messages = verify(receipt_url, args.rpc_url)
+            verified += 1
+            print(f"proof {verified}: {receipt_url}")
+            for index, message in enumerate(messages, 1):
+                print(f"  {index}. {message}")
     except (OSError, KeyError, TypeError, ValueError, VerificationError) as error:
         print(f"proof verification failed: {error}", file=sys.stderr)
         return 1
-    for index, message in enumerate(messages, 1):
-        print(f"{index}. {message}")
-    print("PASS: QIE mainnet Reality Receipts proof independently verified")
+    print(
+        f"PASS: QIE mainnet Reality Receipts proofs independently verified ({verified}/{len(receipt_urls)})"
+    )
     return 0
 
 

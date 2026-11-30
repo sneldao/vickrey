@@ -68,6 +68,41 @@ verdict is `80a1cdfa-a4a6-4b82-aa75-b0fabaa29f56`.
 3. Verdict resolution paid 0.001 real QIE to the observer:
    [`0x7b299c21130a87e62f8cd45a4b7e6a088f4ee6c12383783c86f1b3a7ea1df399`](https://mainnet.qie.digital/tx/0x7b299c21130a87e62f8cd45a4b7e6a088f4ee6c12383783c86f1b3a7ea1df399), status `0x1`, block 12258706
 
+## Second mainnet proof — evidence-conditioned refund, 2026-11-30
+
+To demonstrate that settlement direction follows the evidence rather than the
+operator, a second controlled proof ran the identical workflow with a
+`not_observed` outcome. Challenge `5d5d7847-93e5-458c-af6a-02f48004b41b` was
+rejected by the explicit policy and the resolution transaction refunded the
+0.001 real QIE escrow to the sponsor. Public receipt:
+<https://vickrey.144.202.117.160.sslip.io/receipts/?receipts=%2Fmainnet&challenge=5d5d7847-93e5-458c-af6a-02f48004b41b>
+
+1. Challenge escrow created, 0.001 real QIE:
+   [`0x580dd2b9bfc3699b7ccd3742b3b87f41a406681b7d8728cedf68c534fc58b89b`](https://mainnet.qie.digital/tx/0x580dd2b9bfc3699b7ccd3742b3b87f41a406681b7d8728cedf68c534fc58b89b)
+2. Sealed-evidence commitment relayed for the observer:
+   [`0x628f8b47685338236ff6a5b6d4539b1a28b6945d86bc209b9abf58d1e6f80fa0`](https://mainnet.qie.digital/tx/0x628f8b47685338236ff6a5b6d4539b1a28b6945d86bc209b9abf58d1e6f80fa0)
+3. Verdict resolution refunded 0.001 real QIE to the sponsor:
+   [`0xb9279388db3b7c14c22a78ec3328a58547b3657ba15f14df5b623988019cfce6`](https://mainnet.qie.digital/tx/0xb9279388db3b7c14c22a78ec3328a58547b3657ba15f14df5b623988019cfce6)
+
+A third proof — challenge `0cb0a9a7-f744-4685-be25-de724a83571d`, a distinct
+riverside-pier claim — completed accepted the same day, paying the observer a
+further 0.001 real QIE (resolution
+[`0x0ebea97ef6b6ea6d87113789f2725c41e908cddc685ecb0262697ed60f6bf6c4`](https://mainnet.qie.digital/tx/0x0ebea97ef6b6ea6d87113789f2725c41e908cddc685ecb0262697ed60f6bf6c4)),
+demonstrating repeatability with independently bound criteria.
+
+`python3 scripts/verify_qie_proof.py` now verifies all three proofs (two
+accepted payouts and one rejected refund) in one run.
+
+## Competitive positioning for judges
+
+The category-by-category differentiation analysis (oracles, dispute layers,
+agent payment rails, crowdsourced field platforms, media-authenticity tooling,
+DePIN) is maintained in [JUDGES.md](JUDGES.md#how-reality-receipts-differs-from-adjacent-infrastructure).
+The short version: Reality Receipts is not a data oracle, dispute layer,
+payment rail or gig marketplace — it is evidence-conditioned physical-world
+settlement with privacy-preserving commitments and independently verifiable
+receipts. The two-direction mainnet proof pair is the differentiating evidence.
+
 The public `/mainnet/` surface is deliberately read-only. Real-funds mutation
 routes are bound to localhost on the deployment host and require strong
 operator-held bearer credentials.

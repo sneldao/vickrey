@@ -28,11 +28,23 @@ limitations.
 - **Real mainnet proof receipt:** [challenge `1f09b25e`](https://vickrey.144.202.117.160.sslip.io/receipts/?receipts=%2Fmainnet&challenge=1f09b25e-fcbb-4b88-aa61-d0c119129093)
 - **Independent verification:** run `python3 scripts/verify_qie_proof.py`
 
-The completed mainnet proof moved **0.001 real QIE** through escrow creation,
-evidence commitment, accepted verdict resolution, and observer payout on
-2026-11-29. The public interactive workflow remains testnet-only; real-funds
-mainnet mutation routes are intentionally operator-controlled and not exposed
-through the public demo.
+Two completed mainnet proofs demonstrate evidence-conditioned settlement in
+both directions: the accepted proof paid the observer **0.001 real QIE**
+(2026-11-29), and the rejected proof refunded the sponsor's escrow in the same
+resolution transaction (2026-11-30). Same workflow, opposite evidence outcomes,
+money moving opposite directions — the evidence, not operator goodwill,
+decides settlement. The public interactive workflow remains testnet-only;
+real-funds mainnet mutation routes are intentionally operator-controlled and
+not exposed through the public demo.
+
+**How this differs from adjacent infrastructure:** data oracles transport data
+that already exists; dispute layers adjudicate claims after evidence is
+available; agent payment rails move money without knowing whether payment is
+warranted; crowdsourced field platforms produce platform-internal answers
+without cryptographic settlement receipts. Reality Receipts is the missing
+combination — evidence-conditioned physical-world settlement with
+privacy-preserving commitments and independently verifiable receipts. See the
+category-by-category analysis in [docs/JUDGES.md](docs/JUDGES.md).
 
 ## Product direction
 

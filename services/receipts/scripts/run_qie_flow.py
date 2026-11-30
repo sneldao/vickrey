@@ -227,6 +227,16 @@ def main() -> int:
         "--claim", default="The public north-trail kiosk notice is present today."
     )
     parser.add_argument(
+        "--must-observe",
+        default="Read the posted notice at the public kiosk.",
+        help="bounded observation instruction embedded in the public criteria",
+    )
+    parser.add_argument(
+        "--public-location",
+        default="North trail public kiosk",
+        help="coarse public task location embedded in the criteria",
+    )
+    parser.add_argument(
         "--observation-note",
         default="The notice title and visible posting date were readable at the public kiosk.",
     )
@@ -244,6 +254,11 @@ def main() -> int:
         action="store_true",
         help="required when the service reports qie_mainnet/real funds",
     )
+    parser.add_argument(
+        "--resume-challenge",
+        help="resume an existing challenge after remote evidence; skips creation "
+        "and the remote-evidence step (operator recovery path)",
+    )
     args = parser.parse_args()
 
     health = request("GET", args.base_url, "/healthz")
@@ -255,35 +270,48 @@ def main() -> int:
     if health.get("real_funds") is True and not args.approve_mainnet:
         raise SystemExit("refusing real funds without --approve-mainnet")
 
-    now = datetime.now(UTC)
-    challenge_body = {
-        "claim": args.claim,
-        "category": "public_notice",
-        "criteria": {
-            "must_observe": "Read the posted notice at the public kiosk.",
-            "public_location": "North trail public kiosk",
-            "radius_m": 25,
-            "required_details": ["notice title", "visible posting date"],
-            "reject_if": ["notice is absent", "notice is unreadable"],
-        },
-        "expires_at": iso_utc(now + timedelta(hours=args.expires_hours)),
-        "bounty_amount": args.bounty,
-    }
-    created = request(
-        "POST", args.base_url, "/v1/challenges", role="claimant", body=challenge_body
-    )
-    challenge = created["challenge"]
-    challenge_id = challenge["id"]
-    print(f"challenge {challenge_id}")
+    if args.resume_challenge:
+        challenge = request(
+            "GET",
+            args.base_url,
+            f"/v1/challenges/{args.resume_challenge}",
+        )
+        challenge_id = challenge["id"]
+        print(f"challenge {challenge_id} (resumed)")
+    else:
+        now = datetime.now(UTC)
+        challenge_body = {
+            "claim": args.claim,
+            "category": "public_notice",
+            "criteria": {
+                "must_observe": args.must_observe,
+                "public_location": args.public_location,
+                "radius_m": 25,
+                "required_details": ["notice title", "visible posting date"],
+                "reject_if": ["notice is absent", "notice is unreadable"],
+            },
+            "expires_at": iso_utc(now + timedelta(hours=args.expires_hours)),
+            "bounty_amount": args.bounty,
+        }
+        created = request(
+            "POST",
+            args.base_url,
+            "/v1/challenges",
+            role="claimant",
+            body=challenge_body,
+        )
+        challenge = created["challenge"]
+        challenge_id = challenge["id"]
+        print(f"challenge {challenge_id}")
 
-    request(
-        "POST",
-        args.base_url,
-        f"/v1/challenges/{challenge_id}/remote-evidence",
-        role="claimant",
-        body={},
-    )
-    print("remote-evidence insufficient")
+        request(
+            "POST",
+            args.base_url,
+            f"/v1/challenges/{challenge_id}/remote-evidence",
+            role="claimant",
+            body={},
+        )
+        print("remote-evidence insufficient")
 
     task_response = request(
         "POST",

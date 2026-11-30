@@ -14,6 +14,26 @@ shielded demo uses a private regtest chain; it is not a mainnet or
 public-testnet deployment. On-phone, offline identification is planned; the
 current model integration uses a reachable server.
 
+## QIE Hackathon 3.0 — start here
+
+**Reality Receipts is submitted in the AI + Autonomous Agents track.** The
+fastest evaluation path is [docs/JUDGES.md](docs/JUDGES.md): it links the live
+demo, product video, verified QIE mainnet escrow contract, real-funds proof
+receipt, transaction evidence, independent verification command, and honest MVP
+limitations.
+
+- **Interactive testnet demo:** [open Reality Receipts](https://vickrey.144.202.117.160.sslip.io/receipts/)
+- **Product video:** [reality-receipts-demo.mp4](https://vickrey.144.202.117.160.sslip.io/reality-receipts-demo.mp4)
+- **Mainnet escrow contract:** [`0x7d073fA73c8D3D0be7E28c7aA7A2753329B0438A`](https://mainnet.qie.digital/address/0x7d073fA73c8D3D0be7E28c7aA7A2753329B0438A)
+- **Real mainnet proof receipt:** [challenge `1f09b25e`](https://vickrey.144.202.117.160.sslip.io/receipts/?receipts=%2Fmainnet&challenge=1f09b25e-fcbb-4b88-aa61-d0c119129093)
+- **Independent verification:** run `python3 scripts/verify_qie_proof.py`
+
+The completed mainnet proof moved **0.001 real QIE** through escrow creation,
+evidence commitment, accepted verdict resolution, and observer payout on
+2026-11-29. The public interactive workflow remains testnet-only; real-funds
+mainnet mutation routes are intentionally operator-controlled and not exposed
+through the public demo.
+
 ## Product direction
 
 **The fact-checker that can leave the internet.** A user or agent posts a
@@ -22,12 +42,11 @@ establish, and opens a bounded field task only when ground truth is still
 needed. A verifier applies the rules, the settlement agent pays or refunds the
 QIE escrow, and the result becomes a shareable receipt.
 
-The QIE testnet implementation is live in `services/receipts` and
-`apps/receipts`: deterministic remote context, a bounded field task, a signed
-verdict, escrow creation, evidence commitment, resolution transaction and a
-public receipt with explorer links. It is a demo-mode testnet slice, not
-trustless verification or mainnet settlement. QIE wallet/ID integration and
-real-funds deployment remain unbuilt — see
+The QIE implementation lives in `services/receipts` and `apps/receipts`:
+deterministic remote context, a bounded field task, a signed verdict, escrow
+creation, evidence commitment, resolution transaction and a public receipt with
+explorer links. It is an explicit MVP slice, not trustless verification. QIE
+wallet/ID integration and broader evidence providers remain future work — see
 [docs/REALITY_RECEIPTS.md](docs/REALITY_RECEIPTS.md),
 [docs/QIE_SUBMISSION.md](docs/QIE_SUBMISSION.md) and
 [docs/STATUS.md](docs/STATUS.md).

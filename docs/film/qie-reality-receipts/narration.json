@@ -1,0 +1,34 @@
+[
+  [
+    "00",
+    "AI agents can search the web. But the facts that matter are often outside it: a notice on a kiosk, a machine running, a public condition changing today."
+  ],
+  [
+    "01",
+    "Reality Receipts turns that gap into a bounded verification task. Remote context is checked first. Only when it is insufficient does the system ask for field evidence."
+  ],
+  [
+    "02",
+    "The observer seals the observation locally. The service receives a commitment and bounded public metadata — not the raw observation, not precise location."
+  ],
+  [
+    "03",
+    "A verifier applies an explicit policy. Then QIE does the economically important part: escrow creation, evidence commitment, resolution, payout or refund."
+  ],
+  [
+    "04",
+    "This is the live public demo. The interactive workflow uses QIE testnet, so anyone can run it safely. The proof panel at the top links the real mainnet evidence."
+  ],
+  [
+    "05",
+    "And this is the mainnet receipt. Escrow created, evidence submitted, challenge resolved — three successful transactions on chain ID nineteen ninety."
+  ],
+  [
+    "06",
+    "The payout transaction moved zero point zero zero one real QIE to the observer. The repository includes an independent verifier script that checks the receipt, events, and final contract state."
+  ],
+  [
+    "07",
+    "The MVP is honest about its boundaries: synthetic remote context, commitment-only evidence, operator-controlled resolution. But the settlement loop is real. Reality Receipts: agentic ground truth, settled on QIE."
+  ]
+]

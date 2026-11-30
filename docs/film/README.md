@@ -3,6 +3,10 @@
 The ECATHON submission film lives in [`ecathon/`](ecathon/) — 92 s, narrated,
 and it seals its own narration hash through zanchor (`ecathon/SEAL.json`).
 
+The QIE Hackathon product film lives in [`qie-reality-receipts/`](qie-reality-receipts/) —
+99 s, narrated, reusing the ECATHON film structure around the live testnet demo,
+real QIE mainnet proof receipt, explorer evidence, and independent verifier.
+
 92-second, 16:9 narrated film. The rendered MP4 and media assets are **not** committed
 (500 KB hook); the MP4 is delivered as a session artifact.
 

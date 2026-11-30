@@ -517,3 +517,21 @@ test("API errors surface status/detail without exposing bearer credentials", asy
   assert.equal(sent.options.headers.Authorization, `Bearer ${token}`);
   assert.equal(sent.options.headers["Idempotency-Key"], "rr-demo-test-0001");
 });
+
+test("demo landing page prominently links the completed real-funds mainnet proof", () => {
+  const html = readFileSync(new URL("index.html", import.meta.url), "utf8");
+  assert.match(html, /0\.001 QIE moved on QIE mainnet/);
+  assert.match(
+    html,
+    /receipts=%2Fmainnet&amp;challenge=1f09b25e-fcbb-4b88-aa61-d0c119129093/,
+  );
+  assert.match(html, /0x7d073fA73c8D3D0be7E28c7aA7A2753329B0438A/);
+  assert.match(
+    html,
+    /0x7b299c21130a87e62f8cd45a4b7e6a088f4ee6c12383783c86f1b3a7ea1df399/,
+  );
+  assert.match(
+    html,
+    /\/mainnet\/v1\/receipts\/1f09b25e-fcbb-4b88-aa61-d0c119129093/,
+  );
+});

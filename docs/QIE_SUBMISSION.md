@@ -98,7 +98,7 @@ operator-held bearer credentials.
 ## Verification evidence
 
 - Receipts backend: 53 pytest tests passed locally.
-- Receipts browser core: 12 Node tests passed locally.
+- Receipts browser core: 13 Node tests passed locally, including the static mainnet-proof landing-panel links.
 - Escrow contract: Forge test suite passed locally.
 - Public deployment health: `mode=demo`,
   `remote_evidence_provider=deterministic_demo_field_path`,
@@ -116,6 +116,18 @@ operator-held bearer credentials.
 - Public mainnet receipt lookup returned HTTP 200 without credentials after the
   read-only `/mainnet/` proxy fix. The shareable browser view rendered
   `qie_mainnet`, `real_funds=true`, and all three mainnet explorer links.
+- Independent proof verification: `python3 scripts/verify_qie_proof.py` verifies
+  the public receipt shape, confirms the RPC endpoint is chain ID 1990, checks
+  all three transaction receipts as status `0x1`, decodes the emitted contract
+  events, and confirms the current contract state is `Resolved/Accepted` with
+  matching criteria, commitment, observer, proof hash, and amount. A fresh run
+  on 2026-11-30 printed `PASS: QIE mainnet Reality Receipts proof independently
+verified`.
+- Product video replacement: on 2026-11-30 the submitted video URL was kept
+  unchanged while the underlying file was replaced with a 99.306 s narrated
+  1920×1080 H.264/AAC walkthrough. Deployed size 9,439,594 bytes; SHA-256
+  `62dae2213e4b864f139142984038384ada1ecc0f498b10a13bdb8cbc01cc7d24`. Browser
+  playback returned `readyState=4` with the expected duration and frame size.
 
 ## Honest limitations to disclose
 
@@ -253,5 +265,7 @@ surface needed before inviting those users.
 4. Submitted values included the live demo URL, product video URL, repository,
    mainnet contract address, proof receipt URL, resolution transaction link,
    track selection, limitations and prior-work disclosure.
-5. Keep 2026-11-30 for breakage repair only. Do not expand scope before the
-   deadline.
+5. Same-URL polish completed on 2026-11-30: the judge guide, independent
+   verifier, prominent mainnet-proof panel, and narrated replacement video
+   strengthened the already-submitted URLs without expanding product scope or
+   requiring a form edit.

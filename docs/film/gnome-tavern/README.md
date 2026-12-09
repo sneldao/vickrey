@@ -5,7 +5,13 @@
 `gnome-tavern-demo.mp4` (not committed — `.gitignore` excludes `*.mp4`,
 same convention as the other films).
 
-**Hosted (unlisted):** <https://youtu.be/LL6YIwrm9B0>
+Two cuts:
+
+- **v2 (narrated, current, 26 s):** <https://youtu.be/lEfNt6TCYYE> — cut from
+  the web front end ([apps/auction](../../../apps/auction/)), narration via
+  macOS TTS, captions baked per beat. The "what is real" table below
+  describes v1; v2 shows the same realm state through the front end.
+- **v1 (59 s, screen capture):** <https://youtu.be/LL6YIwrm9B0>
 
 ## What is real, what is authored
 

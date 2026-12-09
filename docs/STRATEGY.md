@@ -24,6 +24,17 @@ the sealed submission, and settles the result on QIE. This is a direction and
 MVP scope, not shipped code. Full reasoning in
 [`REALITY_RECEIPTS.md`](REALITY_RECEIPTS.md).
 
+**Milestone 4 (design): Gno Tavern — the auction made literal.** The name
+stops being a metaphor: a sealed-bid, second-price auction **realm** on
+Gno.land (Gno is interpreted Go), to be submitted to the Gnome Tavern
+hackathon by 2026-12-18. It is the price-discovery layer Milestone 3 is
+missing — today a bounded field task pays an operator-set bounty; with the
+realm, observers sealed-bid what the task costs them and the second price
+pays their honest cost, on-chain, by rule. The build is additive: a `realm/`
+directory, deployed to the Gno testnet; nothing existing is modified and no
+chain-to-chain integration is claimed. Full plan in
+[`GNO_TAVERN.md`](GNO_TAVERN.md).
+
 **Status:** the single honest table is [`STATUS.md`](STATUS.md) — this document
 is the plan and the reasoning, not a live-state report. The seal → verify →
 anchor → crack loop is Live; the on-device model that opens the vision is Not

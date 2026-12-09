@@ -63,6 +63,17 @@ wallet/ID integration and broader evidence providers remain future work — see
 [docs/QIE_SUBMISSION.md](docs/QIE_SUBMISSION.md) and
 [docs/STATUS.md](docs/STATUS.md).
 
+**The fourth facet — the price: Gno Tavern.** The seal commits to what you
+saw; Reality Receipts settles whether to pay; neither yet discovers what the
+task is _worth_. The Gno.land realm (Gnome Tavern hackathon on DoraHacks,
+submissions close 2026-12-18) makes the project's name literal: a sealed-bid,
+second-price **auction realm** — commit in secret, pay the second price, truth
+is the winning strategy. The realm is written and tested; the full loop settles
+by rule on a local chain, while the testnet deployment is blocked on faucet
+funding (see [docs/GNO_TAVERN.md](docs/GNO_TAVERN.md)). It is additive:
+nothing existing is modified, and the price-discovery path back to Reality
+Receipts is stated as direction, not claim.
+
 > **Try the QIE testnet receipts demo:** [open Reality Receipts](https://vickrey.144.202.117.160.sslip.io/receipts/)
 > and run one bounded public claim. Test QIE has no economic value; resolution
 > is operator-controlled in the MVP.
@@ -221,6 +232,9 @@ explicitly, pass `anchor=public`:
   design, competitors, risks, interop.
 - [docs/REALITY_RECEIPTS.md](docs/REALITY_RECEIPTS.md) — the agentic
   ground-truth direction, local demo slice and proposed QIE integration.
+- [docs/GNO_TAVERN.md](docs/GNO_TAVERN.md) — the Gno.land plan: a sealed-bid
+  second-price auction realm (Gnome Tavern hackathon, closes 2026-12-18).
+  Design only; nothing built.
 - [docs/ECATHON.md](docs/ECATHON.md) — historical Zcash hackathon plan.
 - [docs/ZANCHOR_API.md](docs/ZANCHOR_API.md) — the pinned wire contract between the field client / explorer and the shielded anchor service.
 - [docs/TESTNET.md](docs/TESTNET.md) — the public-testnet path: Zebra + compat wallet syncing

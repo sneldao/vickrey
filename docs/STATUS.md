@@ -36,6 +36,8 @@ dated 2026-10-30 remains post-submission work; the recorded ECATHON deadline was
 | Independent (service-free) memo proof             | Not built                                                         | The memo is read with the service wallet; verification is service-held.                                                                                                                                                                                                                                                                                                                     |
 | Public testnet anchoring                          | Decommissioned — never live                                       | Zebra testnet chain/wallet state was deleted on 2026-11-28 after a small encrypted wallet-artifact backup. Revival requires a fresh sync, compatible wallet, backup confirmation, funding and memo round-trip; see [TESTNET.md](TESTNET.md).                                                                                                                                                |
 
+| Gno.land auction realm (Gnome Tavern) | Realm built + tested locally; not deployed | `realm/auctionhouse`: sealed-bid second-price auction in pure Gno (commit–reveal, GNOT escrow, bonds, forfeits). 13/13 unit tests green, lint clean; full loop settled by rule on a local gnodev chain (second price 3 GNOT paid, 7 GNOT refunded) with gnoweb render verified. **Testnet deploy blocked**: Onyx `addpkg` returns `account … does not exist` until the deploy key is funded; the faucet drip hit a per-IP rate limit on 2026-12-09. Plan and evidence: [GNO_TAVERN.md](GNO_TAVERN.md), `realm/README.md`. |
+
 ## Verification evidence
 
 Last local verification of this checkpoint:
@@ -61,7 +63,7 @@ succeeded.
 
 1. The external QIE hackathon form was submitted on 2026-11-29; the dashboard showed Reality Receipts by team Vickrey as Pending with progress 100%. Keep the public proof URLs healthy through judging.
 2. Treat Zcash public-testnet anchoring as a future revival task, not a release blocker: it now requires a fresh chain sync, compatible wallet, backup confirmation, funding and memo round-trip. It is deliberately outside the QIE critical path.
-3. Do not broaden scope before the deadline. The mainnet proof and submission package are complete; remaining work is breakage repair only.
+3. Do not broaden scope before the deadline. The mainnet proof and submission package are complete; remaining work is breakage repair only. _(2026-12-09 amendment: that freeze was scoped to the QIE submission, whose deadline has passed. The next tracked scope is the Gno Tavern auction realm — [GNO_TAVERN.md](GNO_TAVERN.md) — still design-only; nothing in the verification evidence above covers it.)_
 
 ## Historical record
 

@@ -31,9 +31,9 @@ jobs:
           # working; the field client, explorer and receipts are published beside
           # it at /field/, /explorer/ and /receipts/, so relative nav links resolve
           # from every surface.
-          mkdir -p _site/field _site/explorer _site/receipts
+          mkdir -p _site/field _site/explorer _site/receipts _site/auction
           cp -r apps/site/. _site/
-          for app in field explorer receipts; do
+          for app in field explorer receipts auction; do
             for f in apps/$app/*.js apps/$app/*.mjs apps/$app/*.html apps/$app/*.css; do
               [ -e "$f" ] || continue
               case "$f" in

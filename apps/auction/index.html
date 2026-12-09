@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Auction House — sealed bids, second price, on Gno.land</title>
+    <meta
+      name="description"
+      content="A sealed-bid, second-price auction realm on Gno.land. Live on the Onyx testnet, settled by rule with real transactions."
+    />
+    <meta property="og:title" content="The Auction House — sealed bids, second price" />
+    <meta
+      property="og:description"
+      content="Bids seal in secret, crack open together, and the lowest wins the second price. A Vickrey auction, live on Gno.land."
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top">
+        <svg class="seal-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#A32020" />
+          <circle cx="32" cy="32" r="23" fill="none" stroke="#F4EFE3" stroke-width="1.5" opacity="0.85" />
+          <text x="32" y="43" text-anchor="middle" font-size="30" font-family="Georgia, serif" fill="#F4EFE3">V</text>
+        </svg>
+        <span>The Auction House</span>
+      </a>
+      <nav class="topnav">
+        <a href="https://onyx.testnets.gno.land/r/g1jntjtn86cve7uxwjaq0zx09ly3m5yzswgs62vq/auctionhouse3" target="_blank" rel="noreferrer">Realm ↗</a>
+        <a href="https://github.com/sneldao/vickrey" target="_blank" rel="noreferrer">Source</a>
+        <a href="https://youtu.be/LL6YIwrm9B0" target="_blank" rel="noreferrer">Film</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow"><span class="dot"></span> live on the Onyx testnet <span id="height-label" class="muted"></span></p>
+        <h1>Sealed bids.<br />Second price.<br /><em>Money moves by rule.</em></h1>
+        <p class="lede">
+          A sponsor escrows a ceiling and describes a task. Bidders seal a price by publishing only a hash —
+          then the wax cracks, the bids open together, and the lowest bid wins <strong>and is paid the
+          second-lowest</strong>. So bidding your honest cost is the winning strategy. No operator. No admin key.
+          Anyone can settle.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" id="live-cta" href="#live">See the live auction</a>
+          <a class="btn ghost" href="#ceremony">Watch the ceremony</a>
+        </div>
+      </section>
+
+      <section class="panel" id="live">
+        <div class="panel-head">
+          <h2>Live now</h2>
+          <span class="tag" id="live-tag">—</span>
+        </div>
+        <div id="live-body" class="live-body">
+          <p class="muted">Reading the chain…</p>
+        </div>
+      </section>
+
+      <section class="panel ceremony" id="ceremony">
+        <div class="panel-head">
+          <h2>The ceremony</h2>
+          <span class="tag mint" id="ceremony-source">—</span>
+        </div>
+        <p class="muted small" id="ceremony-task">A settled auction, replayed from chain state.</p>
+        <div class="seals" id="seals">
+          <div class="seal-tile" data-i="0"><div class="wax"></div><p class="addr">—</p><p class="price">sealed</p></div>
+          <div class="seal-tile" data-i="1"><div class="wax"></div><p class="addr">—</p><p class="price">sealed</p></div>
+          <div class="seal-tile" data-i="2"><div class="wax"></div><p class="addr">—</p><p class="price">sealed</p></div>
+        </div>
+        <div class="ceremony-actions">
+          <button class="btn primary" id="crack">Crack the wax</button>
+          <button class="btn ghost" id="reset">Reset</button>
+        </div>
+        <div class="receipt" id="receipt" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" id="receipts">
+        <div class="panel-head">
+          <h2>Receipts</h2>
+          <span class="tag" id="receipts-tag">—</span>
+        </div>
+        <div id="receipts-body" class="receipt-grid">
+          <p class="muted">Reading the chain…</p>
+        </div>
+      </section>
+
+      <section class="panel why">
+        <h2>Why honest bidding wins</h2>
+        <ol class="why-list">
+          <li><strong>Your bid is a secret.</strong> Only <code>sha256("&lt;amount&gt;|&lt;salt&gt;")</code> is published during the commit window — a commitment, nothing more.</li>
+          <li><strong>Bids open together.</strong> When the wax cracks, no one can tailor a bid to what they saw; the salt proves the amount.</li>
+          <li><strong>You pay the second price.</strong> The lowest bid wins and receives the second-lowest bid. Bid your true cost — overbidding only loses the job, underbidding only loses money.</li>
+        </ol>
+      </section>
+
+      <section class="panel howto">
+        <h2>How to take part</h2>
+        <p>
+          Onyx testnet — GNOT here has no value. Two ways in:
+        </p>
+        <ol class="why-list">
+          <li><strong>gnoweb:</strong> open an auction, use the <em>Actions</em> tab, call <code>CommitBid(id, commitment)</code> with the bond attached, then <code>RevealBid(id, amount, salt)</code> when the phase flips to <em>cracked</em>.</li>
+          <li><strong>gnokey:</strong> <code>maketx call -func CommitBid -args &lt;id&gt; -args &lt;commitment&gt; -send &lt;bond&gt;</code> — see the source README for the walkthrough.</li>
+        </ol>
+        <p class="muted small">
+          The commitment is the hex string <code>sha256("&lt;amount&gt;|&lt;salt&gt;")</code> with <code>amount</code> in ugnot and a salt of at least 16 characters.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Testnet only — GNOT here has no value. The realm is immutable at its path;
+        <a href="https://github.com/sneldao/vickrey" target="_blank" rel="noreferrer">source, tests and the threat table</a>
+        live in the repo. Part of <a href="https://vickrey.144.202.117.160.sslip.io/" target="_blank" rel="noreferrer">Vickrey — receipts for real life</a>.
+      </p>
+      <p class="muted small" id="snapshot-note"></p>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

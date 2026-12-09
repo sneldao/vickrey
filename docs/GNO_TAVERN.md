@@ -29,14 +29,21 @@ are sized 6/6 and failed transactions consume blocks too.
 
 ### What is left
 
-1. Fund the deploy key `g1jntjtn86cve7uxwjaq0zx09ly3m5yzswgs62vq` (Onyx
-   faucet, 100 GNOT is plenty) — the deploy is then one `addpkg` command,
-   documented in `realm/README.md`.
-2. Keep the front-door realm seeded: one real micro-task auction open for
-   bids, one settled receipt on the page. See
-   [`GNO_RETENTION.md`](GNO_RETENTION.md) for the monthly loop.
-3. Submit the BUIDL on DoraHacks with the deployment link, repo link and
-   demo before 2026-12-18 01:00 UTC.
+1. **Submission: done** (2026-12-09). The BUIDL
+   ([build/53849](https://dorahacks.io/build/53849)) is registered — the
+   hackathon Builds list shows it with status "submitted", and the hackathon
+   page's button reads _Manage Submission_. The Build page (logo, description,
+   tags, links) stays editable until judging.
+2. **One known gap.** The organizer-only answer fields keep the **first**
+   realm path (`…/auctionhouse` — live and correct). DoraHacks offers no
+   edit for organizer answers after submission, so the hardened front door is
+   carried on the public Build as the Website link and in the description. If
+   the organizers need the exact final URL in their records, use the
+   hackathon's _Message_ button once.
+3. **Keep the realm alive** through judging: the front door already shows a
+   real micro-task auction open for bids and a settled second-price receipt.
+   The monthly loop after judging is in
+   [`GNO_RETENTION.md`](GNO_RETENTION.md).
 
 ## The opportunity
 

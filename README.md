@@ -68,11 +68,13 @@ saw; Reality Receipts settles whether to pay; neither yet discovers what the
 task is _worth_. The Gno.land realm (Gnome Tavern hackathon on DoraHacks,
 submissions close 2026-12-18) makes the project's name literal: a sealed-bid,
 second-price **auction realm** — commit in secret, pay the second price, truth
-is the winning strategy. The realm is written and tested; the full loop settles
-by rule on a local chain, while the testnet deployment is blocked on faucet
-funding (see [docs/GNO_TAVERN.md](docs/GNO_TAVERN.md)). It is additive:
-nothing existing is modified, and the price-discovery path back to Reality
-Receipts is stated as direction, not claim.
+is the winning strategy. It is **live on the Onyx testnet** with three
+auctions settled by rule
+([open the board](https://onyx.testnets.gno.land/r/g1jntjtn86cve7uxwjaq0zx09ly3m5yzswgs62vq/auctionhouse)),
+tested and documented in [`realm/`](realm/README.md) and
+[docs/GNO_TAVERN.md](docs/GNO_TAVERN.md). It is additive: nothing existing is
+modified, and the price-discovery path back to Reality Receipts is stated as
+direction, not claim.
 
 > **Try the QIE testnet receipts demo:** [open Reality Receipts](https://vickrey.144.202.117.160.sslip.io/receipts/)
 > and run one bounded public claim. Test QIE has no economic value; resolution

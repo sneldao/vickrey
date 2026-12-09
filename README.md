@@ -70,7 +70,7 @@ submissions close 2026-12-18) makes the project's name literal: a sealed-bid,
 second-price **auction realm** — commit in secret, pay the second price, truth
 is the winning strategy. It is **live on the Onyx testnet** with three
 auctions settled by rule
-([open the board](https://onyx.testnets.gno.land/r/g1jntjtn86cve7uxwjaq0zx09ly3m5yzswgs62vq/auctionhouse);
+([open the board](https://onyx.testnets.gno.land/r/g1jntjtn86cve7uxwjaq0zx09ly3m5yzswgs62vq/auctionhouse3);
 [demo film](https://youtu.be/LL6YIwrm9B0)), tested and documented in
 [`realm/`](realm/README.md) and [docs/GNO_TAVERN.md](docs/GNO_TAVERN.md),
 and submitted to the Gnome Tavern hackathon

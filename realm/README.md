@@ -26,19 +26,21 @@ stated direction, not a claim.
 
 ## Layout
 
-| Path                                 | What it is                                                                      |
-| ------------------------------------ | ------------------------------------------------------------------------------- |
-| `auctionhouse/auctionhouse.gno`      | The realm: crossing functions, settlement, `Render` for gnoweb                  |
-| `auctionhouse/auctionhouse_test.gno` | 13 tests: phases, seals, second price, forfeits, tie-breaks, escrow cap, render |
-| `auctionhouse/gnomod.toml`           | Module path (local dev: `gno.land/r/vickrey/auctionhouse`)                      |
-| `demo_local.sh`                      | Drives a full auction through a local `gnodev` chain                            |
+| Path                                   | What it is                                                                      |
+| -------------------------------------- | ------------------------------------------------------------------------------- |
+| `auctionhouse3/auctionhouse3.gno`      | **Current realm** (hardened: audit-pattern fixes) + `SECURITY.md` threat table  |
+| `auctionhouse2/auctionhouse2.gno`      | Render v2 deployment (history)                                                  |
+| `auctionhouse/auctionhouse.gno`        | First deployment (history: three settled auctions)                              |
+| `auctionhouse3/auctionhouse3_test.gno` | 13 tests: phases, seals, second price, forfeits, tie-breaks, escrow cap, render |
+| `auctionhouse3/gnomod.toml`            | Module path (matches the deployed path)                                         |
+| `demo_local.sh`                        | Drives a full auction through a local `gnodev` chain                            |
 
 ## Run the tests
 
 ```bash
 export PATH="$HOME/.gno/bin:$PATH"
-gno lint ./auctionhouse/...
-gno test ./auctionhouse/...
+gno lint ./auctionhouse3/...
+gno test ./auctionhouse3/...
 ```
 
 Requires the Gno toolchain (`gno`, `gnokey`, `gnodev`). If `gno test` reports
@@ -54,8 +56,8 @@ for k in sponsor bidderA bidderB bidderC; do
     gnokey add -entropy -nobackup -force -insecure-password-stdin "$k"
 done
 
-# 2. local chain with premined accounts (from this directory's auctionhouse/)
-cd auctionhouse
+# 2. local chain with premined accounts (from this directory's auctionhouse3/)
+cd auctionhouse3
 gnodev local \
   -add-account sponsor=1000000000ugnot \
   -add-account bidderA=1000000000ugnot \
@@ -64,8 +66,8 @@ gnodev local \
 
 # 3. in another terminal, drive a full auction
 ../demo_local.sh
-# → board:  http://localhost:8888/r/vickrey/auctionhouse
-# → detail: http://localhost:8888/r/vickrey/auctionhouse:1
+# → board:  http://localhost:8888/r/<module-path>
+# → detail: http://localhost:8888/r/<module-path>:1
 ```
 
 The demo seals 3 GNOT, 4 GNOT and 2 GNOT bids; bidderC wins and is paid the

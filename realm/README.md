@@ -1,10 +1,11 @@
 # Auction House — the Vickrey realm
 
 > **Front door:** the live realm is
-> <https://onyx.testnets.gno.land/r/g1jntjtn86cve7uxwjaq0zx09ly3m5yzswgs62vq/auctionhouse2>
-> (`auctionhouse2/`, Render v2: live-now board, receipts, take-part guide).
-> `auctionhouse/` is the first deployment, kept as history — realms are
-> immutable at their path, so improvements ship at a new one.
+> <https://onyx.testnets.gno.land/r/g1jntjtn86cve7uxwjaq0zx09ly3m5yzswgs62vq/auctionhouse3>
+> (`auctionhouse3/`, the hardened release: audit-pattern fixes, live-now
+> board, receipts, take-part guide). Realms are immutable at their path, so
+> `auctionhouse/` and `auctionhouse2/` are earlier deployments kept as
+> history.
 
 A sealed-bid, second-price auction on [Gno.land](https://gno.land) — the
 procurement variant of the mechanism this project is named after. Written in

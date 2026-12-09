@@ -5,6 +5,8 @@
 `gnome-tavern-demo.mp4` (not committed — `.gitignore` excludes `*.mp4`,
 same convention as the other films).
 
+**Hosted (unlisted):** <https://youtu.be/LL6YIwrm9B0>
+
 ## What is real, what is authored
 
 Every frame is a screenshot of the **live Onyx testnet deployment** of

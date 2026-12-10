@@ -10,7 +10,7 @@ A sealed-bid, second-price procurement auction, live on the Onyx testnet.
 | Link                                     | What it is                                                  |
 | ---------------------------------------- | ----------------------------------------------------------- |
 | [GNO_TAVERN.md](GNO_TAVERN.md)           | What it is, the mechanism, the evidence, what remains       |
-| [PREMORTEM_GNO.md](PREMORTEM_GNO.md)     | What could go wrong, by hypothesis, with status             |
+| PREMORTEM (kept local)                   | What could go wrong, by hypothesis, with status             |
 | [GNO_RETENTION.md](GNO_RETENTION.md)     | The month-1..6 retention plan, outreach drafts, post drafts |
 | [film/gnome-tavern/](film/gnome-tavern/) | The three cuts, per-shot provenance, thumbnail              |
 | [`../realm/`](../realm/)                 | The realm source, tests, and the deployment runbook         |

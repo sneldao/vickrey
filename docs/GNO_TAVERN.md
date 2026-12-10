@@ -56,6 +56,16 @@ by rule, distinct addresses) — and animates the reveal ceremony the realm only
 describes in text. The hero leads with the benefit, not the rule: _the lowest
 bid wins, and is paid more than it asked._
 
+It also carries the only part a bidder has to type. `CommitBid` wants
+`sha256("<ugnot>|<salt>")`, which is why the funnel used to end in a terminal
+and produced no external bids. The **Place a sealed bid** panel now computes
+the commitment in the browser with WebCrypto, generates the salt, keeps both in
+`localStorage` (a seal you cannot reveal forfeits the bond), and prints the
+matching `gnokey` call. The chain still does the work; what is gone is the
+homework between wanting to bid and bidding. Two links deep-link straight to
+`$help&func=CommitBid` and `RevealBid`, and the ceremony — explicitly labelled
+as a replay of a settled auction — ends by pointing at the open one.
+
 **The films** are the same three states again, for people who will not click.
 Per-shot provenance, including what is a reconstruction and what is a live
 capture, is in [`film/gnome-tavern/README.md`](film/gnome-tavern/README.md).
@@ -77,7 +87,8 @@ price-discovery half. Joining them is future work, not a claim.
 - Testnet GNOT has no economic value. This is not a market yet.
 - The retention prize requires **mainnet** liveness at months 3 and 6. That is
   a post-submission decision about real funds, made explicitly, not an
-  implicit commitment. It is [PREMORTEM_GNO.md](PREMORTEM_GNO.md) H10.
+  implicit commitment. It is H10 in the internal premortem, which is kept with
+  the working notes rather than published.
 - No external bidder has used the open front-door auction. That is H9, and it
   is the one number a judge can check that we cannot fake.
 - The organizer-only answer field on DoraHacks records the first realm path

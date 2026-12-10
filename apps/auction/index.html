@@ -23,42 +23,90 @@
       <a class="brand" href="#top">
         <svg class="seal-mark" viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="30" fill="#A32020" />
-          <circle cx="32" cy="32" r="23" fill="none" stroke="#F4EFE3" stroke-width="1.5" opacity="0.85" />
-          <text x="32" y="43" text-anchor="middle" font-size="30" font-family="Georgia, serif" fill="#F4EFE3">V</text>
+          <circle
+            cx="32"
+            cy="32"
+            r="23"
+            fill="none"
+            stroke="#F4EFE3"
+            stroke-width="1.5"
+            opacity="0.85"
+          />
+          <text
+            x="32"
+            y="43"
+            text-anchor="middle"
+            font-size="30"
+            font-family="Georgia, serif"
+            fill="#F4EFE3"
+          >
+            V
+          </text>
         </svg>
         <span>The Auction House</span>
       </a>
       <nav class="topnav">
-        <a href="https://onyx.testnets.gno.land/r/g1jntjtn86cve7uxwjaq0zx09ly3m5yzswgs62vq/auctionhouse3" target="_blank" rel="noreferrer">Realm ↗</a>
-        <a href="https://github.com/sneldao/vickrey" target="_blank" rel="noreferrer">Source</a>
-        <a href="https://youtu.be/LL6YIwrm9B0" target="_blank" rel="noreferrer">Film</a>
+        <a
+          href="https://onyx.testnets.gno.land/r/g1jntjtn86cve7uxwjaq0zx09ly3m5yzswgs62vq/auctionhouse3"
+          target="_blank"
+          rel="noreferrer"
+          >Realm ↗</a
+        >
+        <a
+          href="https://github.com/sneldao/vickrey"
+          target="_blank"
+          rel="noreferrer"
+          >Source</a
+        >
+        <a href="https://youtu.be/LL6YIwrm9B0" target="_blank" rel="noreferrer"
+          >Film</a
+        >
       </nav>
     </header>
 
     <main id="top">
       <section class="hero">
-        <p class="eyebrow"><span class="dot"></span> live on the Onyx testnet <span id="height-label" class="muted"></span></p>
-        <h1>The lowest bid wins.<br />And is paid <em>more than it asked.</em></h1>
+        <p class="eyebrow">
+          <span class="dot"></span> live on the Onyx testnet
+          <span id="height-label" class="muted"></span>
+        </p>
+        <h1>
+          The lowest bid wins.<br />And is paid <em>more than it asked.</em>
+        </h1>
         <p class="lede">
-          Bidders seal what a task is worth to them by publishing only a hash. When the wax cracks,
-          the bids open together — and the lowest wins <strong>the second-lowest price</strong>, not its own.
-          That is why bidding your honest cost is the winning play. Sealed in secret, settled by a
-          rule: no operator, no admin key.
+          Bidders seal what a task is worth to them by publishing only a hash.
+          When the wax cracks, the bids open together — and the lowest wins
+          <strong>the second-lowest price</strong>, not its own. That is why
+          bidding your honest cost is the winning play. Sealed in secret,
+          settled by a rule: no operator, no admin key.
         </p>
         <div class="hero-actions">
-          <a class="btn primary" id="live-cta" href="#live">See the live auction</a>
-          <a class="btn ghost" href="#ceremony">Watch the ceremony</a>
+          <a class="btn primary" id="live-cta" href="#bid"
+            >Place a sealed bid</a
+          >
+          <a class="btn ghost" href="#live">See the live auction</a>
         </div>
       </section>
 
-      <section class="stats" id="stats" aria-label="Realm activity, read from chain">
-        <div class="stat"><b id="stat-settled">—</b><span>auctions settled</span></div>
+      <section
+        class="stats"
+        id="stats"
+        aria-label="Realm activity, read from chain"
+      >
+        <div class="stat">
+          <b id="stat-settled">—</b><span>auctions settled</span>
+        </div>
         <div class="stat"><b id="stat-bids">—</b><span>bids sealed</span></div>
-        <div class="stat"><b id="stat-paid">—</b><span>GNOT paid by rule</span></div>
-        <div class="stat"><b id="stat-bidders">—</b><span>distinct addresses</span></div>
+        <div class="stat">
+          <b id="stat-paid">—</b><span>GNOT paid by rule</span>
+        </div>
+        <div class="stat">
+          <b id="stat-bidders">—</b><span>distinct addresses</span>
+        </div>
       </section>
       <p class="stats-note" id="stats-note">
-        Counted from this realm's state over the public RPC — no indexer, no operator number.
+        Counted from this realm's state over the public RPC — no indexer, no
+        operator number.
       </p>
 
       <section class="panel" id="live">
@@ -71,22 +119,137 @@
         </div>
       </section>
 
-      <section class="panel ceremony" id="ceremony">
+      <section class="panel bid" id="bid">
         <div class="panel-head">
-          <h2>The ceremony</h2>
-          <span class="tag mint" id="ceremony-source">—</span>
+          <h2>Place a sealed bid</h2>
+          <span class="tag wax" id="bid-tag">—</span>
         </div>
-        <p class="muted small" id="ceremony-task">A settled auction, replayed from chain state.</p>
-        <div class="seals" id="seals">
-          <div class="seal-tile" data-i="0"><div class="wax"></div><p class="addr">—</p><p class="price">sealed</p></div>
-          <div class="seal-tile" data-i="1"><div class="wax"></div><p class="addr">—</p><p class="price">sealed</p></div>
-          <div class="seal-tile" data-i="2"><div class="wax"></div><p class="addr">—</p><p class="price">sealed</p></div>
+
+        <p class="muted small" id="bid-task">Reading the chain…</p>
+
+        <div id="bid-off" hidden>
+          <p class="muted">
+            No auction is open for bids right now. The receipts below show what
+            a settled one looks like, and the ceremony shows how it cracks.
+          </p>
         </div>
-        <div class="ceremony-actions">
-          <button class="btn primary" id="crack">Crack the wax</button>
-          <button class="btn ghost" id="reset">Reset</button>
+
+        <div id="bid-body">
+          <p class="why-bid">
+            <strong>Why bid?</strong> The GNOT is testnet money and worth
+            nothing. The record is worth something: one external address, one
+            sealed commitment, one block height, kept forever. You would be the
+            first person outside this realm to put the rule to the test.
+          </p>
+
+          <p class="muted small" id="bid-cap">—</p>
+
+          <form class="bid-form" id="bid-form" autocomplete="off">
+            <label class="field">
+              <span>Your price</span>
+              <input
+                id="bid-amount"
+                type="text"
+                inputmode="decimal"
+                spellcheck="false"
+                placeholder="1.5"
+              />
+              <small
+                >In GNOT. Bid your honest cost — you are paid the second-lowest
+                bid, not this one.</small
+              >
+            </label>
+            <label class="field">
+              <span
+                >Salt
+                <button type="button" class="linky" id="bid-resalt">
+                  regenerate
+                </button></span
+              >
+              <input
+                id="bid-salt"
+                type="text"
+                spellcheck="false"
+                autocapitalize="off"
+              />
+              <small
+                >Half your secret. It never leaves this page, and it is saved in
+                this browser.</small
+              >
+            </label>
+            <div class="field full">
+              <span>Commitment — all the chain ever sees</span>
+              <div class="commit-row">
+                <output class="commit" id="bid-commitment">—</output>
+                <button
+                  type="button"
+                  class="btn ghost small"
+                  id="bid-copy-commit"
+                  disabled
+                >
+                  Copy
+                </button>
+              </div>
+              <small id="bid-hint">Enter a price to compute the seal.</small>
+            </div>
+          </form>
+
+          <ol class="bid-steps">
+            <li>
+              <strong>Seal it.</strong>
+              <span class="muted small"
+                >Open the commit form on gnoweb and paste the commitment, with
+                the bond attached — or copy the same call for your
+                terminal.</span
+              >
+              <div class="hero-actions">
+                <a
+                  class="btn primary"
+                  id="bid-seal-link"
+                  href="#"
+                  target="_blank"
+                  rel="noreferrer"
+                  >Open the commit form ↗</a
+                >
+                <button
+                  type="button"
+                  class="btn ghost"
+                  id="bid-copy-seal"
+                  disabled
+                >
+                  Copy gnokey command
+                </button>
+              </div>
+            </li>
+            <li>
+              <strong>Reveal it.</strong>
+              <span class="muted small"
+                >When the commit window closes the wax cracks: reveal the amount
+                and the salt. A silent seal forfeits its bond.</span
+              >
+              <div class="hero-actions">
+                <a
+                  class="btn ghost"
+                  id="bid-reveal-link"
+                  href="#"
+                  target="_blank"
+                  rel="noreferrer"
+                  >Open the reveal form ↗</a
+                >
+                <button
+                  type="button"
+                  class="btn ghost"
+                  id="bid-copy-reveal"
+                  disabled
+                >
+                  Copy reveal command
+                </button>
+              </div>
+            </li>
+          </ol>
+
+          <p class="saved-bid" id="bid-saved" hidden></p>
         </div>
-        <div class="receipt" id="receipt" aria-live="polite"></div>
       </section>
 
       <section class="panel" id="receipts">
@@ -99,35 +262,121 @@
         </div>
       </section>
 
+      <section class="panel ceremony" id="ceremony">
+        <div class="panel-head">
+          <h2>The ceremony, replayed</h2>
+          <span class="tag mint" id="ceremony-source">—</span>
+        </div>
+        <p class="muted small" id="ceremony-task">
+          A settled auction, replayed from chain state.
+        </p>
+        <p class="muted small">
+          These are the settled numbers, read back from the chain — not a
+          mock-up. Press the wax to watch them crack.
+        </p>
+        <div class="seals" id="seals">
+          <div class="seal-tile" data-i="0">
+            <div class="wax"></div>
+            <p class="addr">—</p>
+            <p class="price">sealed</p>
+          </div>
+          <div class="seal-tile" data-i="1">
+            <div class="wax"></div>
+            <p class="addr">—</p>
+            <p class="price">sealed</p>
+          </div>
+          <div class="seal-tile" data-i="2">
+            <div class="wax"></div>
+            <p class="addr">—</p>
+            <p class="price">sealed</p>
+          </div>
+        </div>
+        <div class="ceremony-actions">
+          <button class="btn ghost" id="crack">Crack the wax</button>
+          <button class="btn ghost" id="reset">Reset</button>
+        </div>
+        <div class="receipt" id="receipt" aria-live="polite"></div>
+      </section>
+
       <section class="panel why">
         <h2>Why honest bidding wins</h2>
         <ol class="why-list">
-          <li><strong>Your bid is a secret.</strong> Only <code>sha256("&lt;amount&gt;|&lt;salt&gt;")</code> is published during the commit window — a commitment, nothing more.</li>
-          <li><strong>Bids open together.</strong> When the wax cracks, no one can tailor a bid to what they saw; the salt proves the amount.</li>
-          <li><strong>You pay the second price.</strong> The lowest bid wins and receives the second-lowest bid. Bid your true cost — overbidding only loses the job, underbidding only loses money.</li>
+          <li>
+            <strong>Your bid is a secret.</strong> Only
+            <code>sha256("&lt;amount&gt;|&lt;salt&gt;")</code> is published
+            during the commit window — a commitment, nothing more.
+          </li>
+          <li>
+            <strong>Bids open together.</strong> When the wax cracks, no one can
+            tailor a bid to what they saw; the salt proves the amount.
+          </li>
+          <li>
+            <strong>You pay the second price.</strong> The lowest bid wins and
+            receives the second-lowest bid. Bid your true cost — overbidding
+            only loses the job, underbidding only loses money.
+          </li>
         </ol>
       </section>
 
-      <section class="panel howto">
-        <h2>How to take part</h2>
-        <p>
-          Onyx testnet — GNOT here has no value. Two ways in:
+      <section class="panel howto" id="howto">
+        <h2>Or do it from a terminal</h2>
+        <p class="muted small">
+          The panel above prints these commands for you. By hand, the whole path
+          is:
         </p>
         <ol class="why-list">
-          <li><strong>gnoweb:</strong> open an auction, use the <em>Actions</em> tab, call <code>CommitBid(id, commitment)</code> with the bond attached, then <code>RevealBid(id, amount, salt)</code> when the phase flips to <em>cracked</em>.</li>
-          <li><strong>gnokey:</strong> <code>maketx call -func CommitBid -args &lt;id&gt; -args &lt;commitment&gt; -send &lt;bond&gt;</code> — see the source README for the walkthrough.</li>
+          <li>
+            <strong>Get a key with funds.</strong>
+            <code>gnokey add vickrey</code>, then take GNOT from the
+            <a href="https://faucet.gno.land" target="_blank" rel="noreferrer"
+              >Onyx faucet</a
+            >.
+          </li>
+          <li>
+            <strong>Seal.</strong>
+            <code
+              >gnokey maketx call -func CommitBid -args &lt;id&gt; -args
+              &lt;commitment&gt; -send &lt;bond&gt;ugnot</code
+            >
+            — the commitment is
+            <code>sha256("&lt;amount-in-ugnot&gt;|&lt;salt&gt;")</code>, with a
+            salt of at least 16 characters.
+          </li>
+          <li>
+            <strong>Reveal.</strong> After the commit window, call
+            <code>RevealBid(id, amount, salt)</code> with the same amount and
+            salt.
+          </li>
         </ol>
         <p class="muted small">
-          The commitment is the hex string <code>sha256("&lt;amount&gt;|&lt;salt&gt;")</code> with <code>amount</code> in ugnot and a salt of at least 16 characters.
+          Full walkthrough in
+          <a
+            href="https://github.com/sneldao/vickrey/blob/main/realm/README.md"
+            target="_blank"
+            rel="noreferrer"
+            >realm/README.md</a
+          >.
         </p>
       </section>
     </main>
 
     <footer>
       <p>
-        Testnet only — GNOT here has no value. The realm is immutable at its path;
-        <a href="https://github.com/sneldao/vickrey" target="_blank" rel="noreferrer">source, tests and the threat table</a>
-        live in the repo. Part of <a href="https://vickrey.144.202.117.160.sslip.io/" target="_blank" rel="noreferrer">Vickrey — receipts for real life</a>.
+        Testnet only — GNOT here has no value. The realm is immutable at its
+        path;
+        <a
+          href="https://github.com/sneldao/vickrey"
+          target="_blank"
+          rel="noreferrer"
+          >source, tests and the threat table</a
+        >
+        live in the repo. Part of
+        <a
+          href="https://vickrey.144.202.117.160.sslip.io/"
+          target="_blank"
+          rel="noreferrer"
+          >Vickrey — receipts for real life</a
+        >.
       </p>
       <p class="muted small" id="snapshot-note"></p>
     </footer>

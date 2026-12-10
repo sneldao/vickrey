@@ -231,8 +231,8 @@ function renderLive(state) {
         <span>${liveAuction.phase === "commit" ? "commits close at" : "reveals close at"} <b>height ${liveAuction.phase === "commit" ? liveAuction.commitEnd : liveAuction.revealEnd}</b></span>
       </div>
       <div class="hero-actions" style="margin-top:2px">
-        <a class="btn primary" href="${REALM_URL}:${liveAuction.id}" target="_blank" rel="noreferrer">Bid via gnoweb ↗</a>
-        <a class="btn ghost" href="#howto">How to seal a bid</a>
+        <a class="btn primary" href="#bid">Place a sealed bid</a>
+        <a class="btn ghost" href="${REALM_URL}:${liveAuction.id}" target="_blank" rel="noreferrer">Open the realm ↗</a>
       </div>
     </div>`;
 }
@@ -303,6 +303,240 @@ function renderStats(state) {
     ? " Every bidder so far is one of the realm's own testnet accounts; no external participant has bid yet."
     : ` Shown from the ${SNAPSHOT.height} snapshot because the RPC was unreachable; the live realm is ${REALM_URL}.`;
   document.getElementById("stats-note").textContent = how + who;
+}
+
+// --- The bid panel ----------------------------------------------------------
+//
+// Everything a bidder needs, in one place. The seal is computed here with
+// WebCrypto so nobody has to run sha256 by hand; the secret is kept in this
+// browser, because a seal you cannot reveal forfeits the bond; and both calls
+// are printed ready to paste. The chain still does the work — this only removes
+// the typing between wanting to bid and bidding.
+
+const BID_STORE = "vickrey.sealedbid.v1";
+
+const el = (id) => document.getElementById(id);
+
+function genSalt() {
+  const bytes = new Uint8Array(18);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(36).padStart(2, "0"))
+    .join("")
+    .slice(0, 24);
+}
+
+async function sha256hex(str) {
+  const buf = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(str),
+  );
+  return Array.from(new Uint8Array(buf), (b) =>
+    b.toString(16).padStart(2, "0"),
+  ).join("");
+}
+
+// "1.5" -> 1500000. Returns null for anything that is not a positive amount
+// with at most six decimals, so the panel never silently rounds a bid.
+function toUgnot(raw) {
+  const s = String(raw).trim();
+  if (!/^\d+(\.\d{0,6})?$/.test(s)) return null;
+  const [whole, frac = ""] = s.split(".");
+  const ug = Number(whole) * 1e6 + Number((frac + "000000").slice(0, 6));
+  return Number.isSafeInteger(ug) && ug > 0 ? ug : null;
+}
+
+// Matches commitmentOf() in the realm: sha256("<ugnot>|<salt>"), lowercase hex.
+function commitmentOf(amount, salt) {
+  return sha256hex(amount + "|" + salt);
+}
+
+function gnokeyCall(func, args, sendUgnot) {
+  const parts = [
+    "gnokey maketx call",
+    `-pkgpath "${REALM}"`,
+    `-func "${func}"`,
+    ...args.map((a) => `-args "${a}"`),
+  ];
+  if (sendUgnot) parts.push(`-send "${sendUgnot}ugnot"`);
+  parts.push(
+    "-gas-fee 1000000ugnot",
+    "-gas-wanted 1000000000",
+    '-chainid "onyx-1"',
+    '-remote "https://rpc.onyx.testnets.gno.land"',
+  );
+  return parts.join(" \\\n  ");
+}
+
+function bidStoreKey(id) {
+  return BID_STORE + "." + id;
+}
+
+function loadSecret(id) {
+  try {
+    const raw = localStorage.getItem(bidStoreKey(id));
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveSecret(id, secret) {
+  try {
+    localStorage.setItem(bidStoreKey(id), JSON.stringify(secret));
+  } catch {
+    // Private mode: the copy buttons still work, the note below explains.
+  }
+}
+
+let bidAuction = null;
+let bidSeq = 0;
+
+function bidInputs() {
+  return {
+    amount: toUgnot(el("bid-amount").value),
+    salt: el("bid-salt").value.trim(),
+    commitment: el("bid-commitment").textContent,
+  };
+}
+
+function renderBid(state) {
+  const auctions = state.auctions || [];
+  const a = auctions.find((x) => x.phase === "commit" || x.phase === "reveal");
+  bidAuction = a || null;
+  const body = el("bid-body");
+  const off = el("bid-off");
+  const tag = el("bid-tag");
+
+  if (!a) {
+    body.hidden = true;
+    off.hidden = false;
+    tag.textContent = "no auction open";
+    tag.className = "tag pencil";
+    return;
+  }
+
+  body.hidden = false;
+  off.hidden = true;
+  tag.textContent =
+    a.phase === "commit"
+      ? "sealing — commit window"
+      : "cracked — reveal window";
+  tag.className = "tag " + (a.phase === "commit" ? "wax" : "mint");
+
+  el("bid-task").textContent = `Auction #${a.id} · ${a.description}`;
+  el("bid-cap").textContent =
+    `Ceiling ${gnot(a.escrow)} · bond at least ${gnot(a.depositMin)} — returned when you reveal.`;
+  el("bid-seal-link").href = `${REALM_URL}:${a.id}$help&func=CommitBid`;
+  el("bid-reveal-link").href = `${REALM_URL}:${a.id}$help&func=RevealBid`;
+
+  const saved = loadSecret(a.id);
+  if (saved) {
+    el("bid-amount").value = String(saved.amount / 1e6);
+    el("bid-salt").value = saved.salt;
+  } else {
+    el("bid-amount").value = (a.escrow / 2e6).toFixed(3);
+    el("bid-salt").value = genSalt();
+  }
+  updateBid();
+}
+
+async function updateBid() {
+  const a = bidAuction;
+  if (!a) return;
+  const seq = ++bidSeq;
+  const { amount, salt } = bidInputs();
+  const hint = el("bid-hint");
+  const out = el("bid-commitment");
+  const copy = [
+    el("bid-copy-commit"),
+    el("bid-copy-seal"),
+    el("bid-copy-reveal"),
+  ];
+
+  let problem = "";
+  if (amount === null)
+    problem = "Enter a positive price in GNOT, up to six decimals.";
+  else if (amount > a.escrow)
+    problem = `That is above the sponsor's ${gnot(a.escrow)} ceiling.`;
+  else if (salt.length < 16)
+    problem = "The salt must be at least 16 characters.";
+
+  if (problem) {
+    hint.textContent = problem;
+    hint.classList.add("warn");
+    out.textContent = "—";
+    out.classList.remove("ready");
+    copy.forEach((b) => (b.disabled = true));
+    return;
+  }
+
+  const commitment = await commitmentOf(amount, salt);
+  if (seq !== bidSeq) return; // a newer keystroke is already computing
+
+  out.textContent = commitment;
+  out.classList.add("ready");
+  hint.classList.remove("warn");
+  hint.textContent = `Seals ${gnot(amount)}. Win and you are paid the second-lowest bid — never less than this.`;
+  copy.forEach((b) => (b.disabled = false));
+
+  saveSecret(a.id, { amount, salt, commitment, at: Date.now() });
+  const note = el("bid-saved");
+  note.hidden = false;
+  note.textContent =
+    "Price and salt are saved in this browser and nowhere else. Copy them somewhere you trust before you seal — a seal you cannot reveal forfeits the bond.";
+}
+
+async function copyText(text, btn) {
+  const label = btn.textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+  btn.textContent = "Copied";
+  setTimeout(() => (btn.textContent = label), 1500);
+}
+
+function sealCommand() {
+  const a = bidAuction;
+  return gnokeyCall(
+    "CommitBid",
+    [String(a.id), bidInputs().commitment],
+    a.depositMin,
+  );
+}
+
+function revealCommand() {
+  const a = bidAuction;
+  const { amount, salt } = bidInputs();
+  return gnokeyCall("RevealBid", [String(a.id), String(amount), salt]);
+}
+
+function wireBid() {
+  el("bid-form").addEventListener("submit", (e) => e.preventDefault());
+  ["bid-amount", "bid-salt"].forEach((id) =>
+    el(id).addEventListener("input", updateBid),
+  );
+  el("bid-resalt").addEventListener("click", () => {
+    el("bid-salt").value = genSalt();
+    updateBid();
+  });
+  el("bid-copy-commit").addEventListener("click", (e) =>
+    copyText(el("bid-commitment").textContent, e.currentTarget),
+  );
+  el("bid-copy-seal").addEventListener("click", (e) =>
+    copyText(sealCommand(), e.currentTarget),
+  );
+  el("bid-copy-reveal").addEventListener("click", (e) =>
+    copyText(revealCommand(), e.currentTarget),
+  );
 }
 
 // --- Ceremony ---------------------------------------------------------------
@@ -378,7 +612,10 @@ async function crackTheWax() {
     <strong>${short(lowest.bidder)}</strong> bid ${gnot(lowest.amount)} — the lowest — and is paid
     <strong>${gnot(secondPrice)}</strong>, the second price.
     ${bids.length === 2 ? "One other bid stood above it." : "The other bids stood above it."}
-    Bonds returned; the sponsor got the rest of the ceiling back.`;
+    Bonds returned; the sponsor got the rest of the ceiling back.
+    <p class="receipt-next">
+      That is the whole rule. <a href="#bid">Place a sealed bid on the open auction →</a>
+    </p>`;
   cracking = false;
   btn.disabled = false;
 }
@@ -392,6 +629,7 @@ async function boot() {
   document.getElementById("reset").addEventListener("click", () => {
     if (ceremony) renderCeremony(ceremony);
   });
+  wireBid();
 
   let state = null;
   try {
@@ -407,6 +645,7 @@ async function boot() {
   }
 
   renderLive(state);
+  renderBid(state);
   renderReceipts(state);
   renderStats(state);
   renderCeremony(pickCeremonyAuction(state.auctions));

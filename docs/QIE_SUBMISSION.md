@@ -1,5 +1,10 @@
 # QIE hackathon submission package — Reality Receipts
 
+> **Result: closed, did not place.** QIE Hackathon 3.0 concluded on
+> 2026-12-10 with no award for this entry. This document is the record
+> of what was filed. Read [POSTMORTEM_QIE.md](POSTMORTEM_QIE.md) for what
+> the winning projects did and what we are changing.
+
 Checkpoint: 2026-11-29. This file is the submission checklist for the
 QIE Mainnet Hackathon 3.0 deadline on 2026-11-30 at 23:59 CET.
 

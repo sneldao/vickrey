@@ -14,9 +14,15 @@ shielded demo uses a private regtest chain; it is not a mainnet or
 public-testnet deployment. On-phone, offline identification is planned; the
 current model integration uses a reachable server.
 
-## QIE Hackathon 3.0 — start here
+## QIE Hackathon 3.0 — closed, did not place
 
-**Reality Receipts is submitted in the AI + Autonomous Agents track.** The
+> **Result (2026-12-10): no award.** The write-up of what the winning projects
+> did and what it changes is [docs/POSTMORTEM_QIE.md](docs/POSTMORTEM_QIE.md).
+> The live work in this repo is the Gno.land auction — see
+> [docs/STATUS.md](docs/STATUS.md). The material below is the record of the
+> filing.
+
+**Reality Receipts was submitted in the AI + Autonomous Agents track.** The
 fastest evaluation path is [docs/JUDGES.md](docs/JUDGES.md): it links the live
 demo, product video, verified QIE mainnet escrow contract, real-funds proof
 receipt, transaction evidence, independent verification command, and honest MVP

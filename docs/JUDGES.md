@@ -1,8 +1,10 @@
 # QIE Hackathon judges — Reality Receipts proof guide
 
-> **This submission is frozen and under review** (filed 2026-11-29). Nothing
-> here changes. The active project in this repo is the Gno.land auction —
-> [STATUS.md](STATUS.md) · [GNO_TAVERN.md](GNO_TAVERN.md).
+> **This submission is closed.** QIE Hackathon 3.0 concluded on 2026-12-10 and
+> this entry did not place — see [POSTMORTEM_QIE.md](POSTMORTEM_QIE.md). This
+> page is kept as the record of what was filed. The active project in this repo
+> is the Gno.land auction — [STATUS.md](STATUS.md) ·
+> [GNO_TAVERN.md](GNO_TAVERN.md).
 
 This page is the fastest path to evaluate the hackathon submission. It separates
 the interactive testnet demo from the completed real-funds mainnet proof and

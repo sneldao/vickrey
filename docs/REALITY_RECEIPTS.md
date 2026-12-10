@@ -1,5 +1,10 @@
 # Reality Receipts — product direction and demo slice
 
+> **Result: closed, did not place.** QIE Hackathon 3.0 concluded on
+> 2026-12-10 with no award for this entry. This document is the record
+> of what was filed. Read [POSTMORTEM_QIE.md](POSTMORTEM_QIE.md) for what
+> the winning projects did and what we are changing.
+
 _Status: QIE testnet checkpoint, 2026-11-25. The claim → remote check → field
 task → signed verdict → QIE escrow settlement loop is implemented in
 `services/receipts` and `apps/receipts`, deployed to the public demo host, and

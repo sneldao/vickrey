@@ -4,8 +4,8 @@ This is the single honest table. Every row names its evidence; nothing here
 claims more than the evidence shows. The map of the doc tree is
 [README.md](README.md).
 
-Two submissions are open. **Gnome Tavern** is the active work. **QIE** is
-frozen and under review — no changes, only keep it alive.
+Two submissions were filed. **Gnome Tavern** is the active work. **QIE is
+closed** — judged 2026-12-10, no award, kept only as a record.
 
 ## Gnome Tavern — the sealed-bid auction realm (active)
 
@@ -27,10 +27,12 @@ status _submitted_, Build page still editable until judging.
 Details: [GNO_TAVERN.md](GNO_TAVERN.md) · risks: [PREMORTEM_GNO.md](PREMORTEM_GNO.md) ·
 retention: [GNO_RETENTION.md](GNO_RETENTION.md).
 
-## QIE Hackathon 3.0 — Reality Receipts (frozen, under review)
+## QIE Hackathon 3.0 — Reality Receipts (closed, did not place)
 
-Submitted 2026-11-29 (AI + Autonomous Agents track), dashboard _Pending_.
-Frozen: keep the proof URLs healthy, change nothing.
+Submitted 2026-11-29 in the AI + Autonomous Agents track; winners announced
+2026-12-10 and we were not among them. Nothing here is developed further. What
+we got wrong, measured against the projects that won:
+[POSTMORTEM_QIE.md](POSTMORTEM_QIE.md).
 
 - Interactive testnet demo: <https://vickrey.144.202.117.160.sslip.io/receipts/>
 - Judge path: [JUDGES.md](JUDGES.md) · record: [QIE_SUBMISSION.md](QIE_SUBMISSION.md)

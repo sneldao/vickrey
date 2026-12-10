@@ -19,11 +19,16 @@ Live: [realm](https://onyx.testnets.gno.land/r/g1jntjtn86cve7uxwjaq0zx09ly3m5yzs
 [front end](https://sneldao.github.io/vickrey/auction/) ·
 [BUIDL](https://dorahacks.io/build/53849)
 
-## Frozen, under review: QIE (Reality Receipts)
+## Closed: QIE (Reality Receipts) — did not place
 
-Submitted; do not change. Judge path is [JUDGES.md](JUDGES.md), the record is
+Submitted 2026-11-29, judged 2026-12-10, not awarded. Kept as a record. The
+judge path is [JUDGES.md](JUDGES.md), the filing is
 [QIE_SUBMISSION.md](QIE_SUBMISSION.md), and the product direction it
 implemented is [REALITY_RECEIPTS.md](REALITY_RECEIPTS.md).
+
+**Read first:** [POSTMORTEM_QIE.md](POSTMORTEM_QIE.md) — what the winning
+projects did, scored against the five official criteria, and the six changes it
+forces on the auction submission.
 
 ## Standing design and operations
 

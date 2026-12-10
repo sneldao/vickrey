@@ -57,19 +57,21 @@ hopeful.
 > for anything — bounties, grants, field work — it is one `CreateAuction`
 > call. Feedback welcome.
 
-## First two public posts (drafts)
+## First public thread (live 2026-12-10)
 
-**Post 1 — auction open:**
+Three posts, each with a card rendered from chain state. Posted from
+[@persidiandotcom](https://x.com/persidiandotcom):
 
-> An auction where the winner is paid the _second_ price.
-> Sealed bids on-chain, settled by rule, no operator.
-> Live on Gno.land's Onyx testnet — one auction open for bids now:
-> [link to /auction/#bid]
-> The page computes the seal for you, so there is no hash to write and no
-> terminal needed — a GNOT key is the only requirement.
-> Why honest bidding is the dominant strategy ↓
+1. **The lowest bid wins. And is paid more than it asked.**
+   <https://x.com/persidiandotcom/status/2130951268726145111>
+2. **Auction #2, settled on chain** — 3.5 / 2.5 / 1.5 GNOT sealed, the 1.5 bid
+   won and was paid the 2.5 second price.
+   <https://x.com/persidiandotcom/status/2130951564408029276>
+3. **The page computes the seal for you** → `/auction/#bid`, with the ask:
+   _you'd be the first address from outside the realm to bid._
+   <https://x.com/persidiandotcom/status/2130951765843480587>
 
-**Post 2 — settled:**
+**Post 4 — next settlement (draft):**
 
 > Settled by rule: the 2 GNOT bid won and was paid 3 GNOT (the second
 > price), bonds returned, escrow refunded on-chain.
@@ -80,7 +82,8 @@ hopeful.
 
 - [ ] Mainnet deploy of `auctionhouse3` (audit-pattern hardening included)
 - [ ] Audit-pattern harness record in `realm/auctionhouse3/SECURITY.md`
-- [ ] X account set up / bio pointing at the realm; first post
+- [x] X account set up / bio pointing at the realm; first post (2026-12-10,
+      three-post thread linked above)
 - [ ] Discord introduction posted
 - [ ] First real micro-task auction opened (mainnet)
 - [ ] Create the `docs/RETENTION_CHECKPOINT.md` skeleton with the query commands

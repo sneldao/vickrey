@@ -90,7 +90,9 @@ price-discovery half. Joining them is future work, not a claim.
   implicit commitment. It is H10 in the internal premortem, which is kept with
   the working notes rather than published.
 - No external bidder has used the open front-door auction. That is H9, and it
-  is the one number a judge can check that we cannot fake.
+  is the one number a judge can check that we cannot fake. A public
+  announcement thread went out on 2026-12-10; until someone with a GNOT key
+  responds, that row stays at zero.
 - The organizer-only answer field on DoraHacks records the first realm path
   (`…/auctionhouse`), which is live and correct. The hardened front door is
   carried on the public Build as the Website link and in the description;

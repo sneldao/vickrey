@@ -5,7 +5,14 @@
 `gnome-tavern-demo.mp4` (not committed — `.gitignore` excludes `*.mp4`,
 same convention as the other films).
 
-Two cuts:
+Three cuts:
+
+- **v3 (vertical, social, 15 s, no voice — music/SFX only):**
+  <https://www.youtube.com/shorts/IZnXSQ0vfbw> — 1080×1920, built
+  frame-by-frame (`/tmp` renderer, not committed) from the same real state:
+  hook → seals crack (3.5 / 2.5 / 1.5 GNOT, counting up) → the winner glows →
+  `2.5 GNOT PAID` stamp for a `1.5 GNOT` bid → end card. Thumbnail:
+  [`thumbnail.png`](thumbnail.png).
 
 - **v2 (narrated, current, 26 s):** <https://youtu.be/lEfNt6TCYYE> — cut from
   the web front end ([apps/auction](../../../apps/auction/)), narration via

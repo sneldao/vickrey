@@ -50,8 +50,11 @@ weight is judged on: small, deterministic, tested, and honest about its limits.
 
 **The front end** exists because gnoweb renders markdown, and a mechanism you
 cannot feel is a mechanism a judge will skim. It reads chain state live — the
-open auction, its ceiling, bond and heights; the settled receipt — and animates
-the reveal ceremony the realm only describes in text.
+open auction, its ceiling, bond and heights; the settled receipt; and a strip of
+activity counted from the realm itself (auctions settled, bids sealed, GNOT paid
+by rule, distinct addresses) — and animates the reveal ceremony the realm only
+describes in text. The hero leads with the benefit, not the rule: _the lowest
+bid wins, and is paid more than it asked._
 
 **The films** are the same three states again, for people who will not click.
 Per-shot provenance, including what is a reconstruction and what is a live

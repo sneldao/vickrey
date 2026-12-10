@@ -279,6 +279,32 @@ function escapeHtml(s) {
   );
 }
 
+// --- Activity, counted from the realm's own state ---------------------------
+
+function renderStats(state) {
+  const auctions = state.auctions || [];
+  const settled = auctions.filter((a) => a.settlement);
+  const bids = auctions.reduce((n, a) => n + (a.bids ? a.bids.length : 0), 0);
+  const paid = settled.reduce((n, a) => n + (a.settlement.paid || 0), 0);
+  const bidders = new Set();
+  for (const a of auctions)
+    for (const b of a.bids || []) if (b.bidder) bidders.add(b.bidder);
+
+  document.getElementById("stat-settled").textContent = settled.length;
+  document.getElementById("stat-bids").textContent = bids;
+  document.getElementById("stat-paid").textContent = paid
+    ? gnot(paid).replace(" GNOT", "")
+    : "0";
+  document.getElementById("stat-bidders").textContent = bidders.size;
+
+  const how =
+    "Counted from this realm's state over the public RPC — no indexer, no operator number.";
+  const who = state.live
+    ? " Every bidder so far is one of the realm's own testnet accounts; no external participant has bid yet."
+    : ` Shown from the ${SNAPSHOT.height} snapshot because the RPC was unreachable; the live realm is ${REALM_URL}.`;
+  document.getElementById("stats-note").textContent = how + who;
+}
+
 // --- Ceremony ---------------------------------------------------------------
 
 let ceremony = null;
@@ -382,6 +408,7 @@ async function boot() {
 
   renderLive(state);
   renderReceipts(state);
+  renderStats(state);
   renderCeremony(pickCeremonyAuction(state.auctions));
 
   document.getElementById("height-label").textContent = state.live

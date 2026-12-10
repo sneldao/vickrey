@@ -59,10 +59,11 @@ main { max-width: 1080px; margin: 0 auto; padding: clamp(24px, 6vw, 72px) clamp(
 h1 {
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(44px, 8vw, 86px);
-  line-height: 1.02;
+  font-size: clamp(40px, 6vw, 66px);
+  line-height: 1.04;
   letter-spacing: -0.015em;
   margin: 18px 0 22px;
+  text-wrap: balance;
 }
 h1 em { font-style: italic; color: var(--wax-bright); }
 
@@ -70,6 +71,47 @@ h1 em { font-style: italic; color: var(--wax-bright); }
 .lede strong { color: var(--bone); }
 
 .hero-actions { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--rule);
+  margin: 0 0 10px;
+}
+.stat {
+  background: var(--ink-2);
+  padding: 18px clamp(12px, 2vw, 22px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat b {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(24px, 3.4vw, 34px);
+  line-height: 1.1;
+  color: var(--bone);
+}
+.stat span {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pencil);
+}
+.stats-note {
+  font-size: 12.5px;
+  color: var(--pencil);
+  margin: 0 0 30px;
+  max-width: 78ch;
+}
+@media (max-width: 620px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 .btn {
   display: inline-flex; align-items: center; gap: 8px;

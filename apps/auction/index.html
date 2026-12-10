@@ -3,15 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>The Auction House — sealed bids, second price, on Gno.land</title>
+    <title>The Auction House — the lowest bid wins, and is paid more</title>
     <meta
       name="description"
-      content="A sealed-bid, second-price auction realm on Gno.land. Live on the Onyx testnet, settled by rule with real transactions."
+      content="The lowest bid wins — and gets paid more than it asked. A sealed-bid, second-price auction on Gno.land, live on the Onyx testnet and settled by rule."
     />
-    <meta property="og:title" content="The Auction House — sealed bids, second price" />
+    <meta
+      property="og:title"
+      content="The lowest bid wins — and is paid more than it asked"
+    />
     <meta
       property="og:description"
-      content="Bids seal in secret, crack open together, and the lowest wins the second price. A Vickrey auction, live on Gno.land."
+      content="Sealed bids, second price. Bidders seal a price in secret, the wax cracks, and the lowest wins the second-lowest. Live on Gno.land."
     />
     <link rel="stylesheet" href="./style.css" />
   </head>
@@ -35,18 +38,28 @@
     <main id="top">
       <section class="hero">
         <p class="eyebrow"><span class="dot"></span> live on the Onyx testnet <span id="height-label" class="muted"></span></p>
-        <h1>Sealed bids.<br />Second price.<br /><em>Money moves by rule.</em></h1>
+        <h1>The lowest bid wins.<br />And is paid <em>more than it asked.</em></h1>
         <p class="lede">
-          A sponsor escrows a ceiling and describes a task. Bidders seal a price by publishing only a hash —
-          then the wax cracks, the bids open together, and the lowest bid wins <strong>and is paid the
-          second-lowest</strong>. So bidding your honest cost is the winning strategy. No operator. No admin key.
-          Anyone can settle.
+          Bidders seal what a task is worth to them by publishing only a hash. When the wax cracks,
+          the bids open together — and the lowest wins <strong>the second-lowest price</strong>, not its own.
+          That is why bidding your honest cost is the winning play. Sealed in secret, settled by a
+          rule: no operator, no admin key.
         </p>
         <div class="hero-actions">
           <a class="btn primary" id="live-cta" href="#live">See the live auction</a>
           <a class="btn ghost" href="#ceremony">Watch the ceremony</a>
         </div>
       </section>
+
+      <section class="stats" id="stats" aria-label="Realm activity, read from chain">
+        <div class="stat"><b id="stat-settled">—</b><span>auctions settled</span></div>
+        <div class="stat"><b id="stat-bids">—</b><span>bids sealed</span></div>
+        <div class="stat"><b id="stat-paid">—</b><span>GNOT paid by rule</span></div>
+        <div class="stat"><b id="stat-bidders">—</b><span>distinct addresses</span></div>
+      </section>
+      <p class="stats-note" id="stats-note">
+        Counted from this realm's state over the public RPC — no indexer, no operator number.
+      </p>
 
       <section class="panel" id="live">
         <div class="panel-head">

@@ -64,7 +64,9 @@ hopeful.
 > An auction where the winner is paid the _second_ price.
 > Sealed bids on-chain, settled by rule, no operator.
 > Live on Gno.land's Onyx testnet — one auction open for bids now:
-> [link]
+> [link to /auction/#bid]
+> The page computes the seal for you, so there is no hash to write and no
+> terminal needed — a GNOT key is the only requirement.
 > Why honest bidding is the dominant strategy ↓
 
 **Post 2 — settled:**

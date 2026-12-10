@@ -1,4 +1,18 @@
-# Launch film source (HyperFrames)
+# Films — the index
+
+**Live now (Gnome Tavern):** three cuts of the auction, all linked from
+[`gnome-tavern/README.md`](gnome-tavern/README.md):
+
+| Cut                                  | Length | Where                                        |
+| ------------------------------------ | ------ | -------------------------------------------- |
+| Walkthrough of the live realm        | 59 s   | <https://youtu.be/LL6YIwrm9B0>               |
+| Narrated, cut from the web front end | 26 s   | <https://youtu.be/lEfNt6TCYYE>               |
+| Silent vertical (9:16)               | 15 s   | <https://www.youtube.com/shorts/IZnXSQ0vfbw> |
+
+The sections below describe the earlier ECATHON and QIE films, which are
+**frozen** and whose rendered MP4s are not committed.
+
+---
 
 The ECATHON submission film lives in [`ecathon/`](ecathon/) — 92 s, narrated,
 and it seals its own narration hash through zanchor (`ecathon/SEAL.json`).

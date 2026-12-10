@@ -3,7 +3,7 @@
 This is the acceptance baseline for integrity, privacy and recovery work. It
 does not upgrade a demo claim into a production guarantee. The deployment
 status remains in `STATUS.md`; the privacy tradeoffs remain in `PRIVACY.md`; the
-wire formats remain in `ZANCHOR_API.md`.
+wire formats remain in `archive/ZANCHOR_API.md`.
 
 ## Claims and limits
 

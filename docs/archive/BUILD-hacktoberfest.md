@@ -1,5 +1,10 @@
 # Build log — Hacktoberfest 2026, Week 1: Touch Grass
 
+> **Archived.** Moved to `docs/archive/` on 2026-12-10. This records what
+> was claimed at the time; it is not current status. See
+> [`../STATUS.md`](../STATUS.md) and [`README.md`](README.md). Relative links
+> below may not resolve after the move.
+
 > **Week 1 is milestone 1, filed October 11, 2026.** The current milestone is
 > **ECATHON** (Zcash privacy hackathon, due Oct 28 23:59 UTC) — its plan and
 > status live in [ECATHON.md](ECATHON.md) and [STATUS.md](STATUS.md).

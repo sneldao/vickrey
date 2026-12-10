@@ -8,7 +8,8 @@ same convention as the other films).
 Three cuts:
 
 - **v3 (vertical, social, 15 s, no voice — music/SFX only):**
-  <https://www.youtube.com/shorts/IZnXSQ0vfbw> — 1080×1920, built
+  <https://www.youtube.com/shorts/IZnXSQ0vfbw> — **public** as of 2026-12-10,
+  so it can be distributed as a Short rather than a link. 1080×1920, built
   frame-by-frame (`/tmp` renderer, not committed) from the same real state:
   hook → seals crack (3.5 / 2.5 / 1.5 GNOT, counting up) → the winner glows →
   `2.5 GNOT PAID` stamp for a `1.5 GNOT` bid → end card. Thumbnail:

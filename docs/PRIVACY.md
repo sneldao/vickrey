@@ -154,7 +154,7 @@ part of the model.
   mode, shielded), capability metadata, and the append-only disclosure_audit
   rows (receipt id, UTC timestamp, purpose). It never receives a
   species, an area, a timestamp, a signature, or a public key — the wire body
-  is the 64-hex commitment and nothing else (`docs/ZANCHOR_API.md`).
+  is the 64-hex commitment and nothing else (`docs/archive/ZANCHOR_API.md`).
 - **What happens to receipts when the demo ends:** the demo receipt database
   is kept as a demo artifact of the submission (it is small and contains no
   observation data); a production commons would define and publish its own

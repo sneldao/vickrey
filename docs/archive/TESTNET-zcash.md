@@ -1,5 +1,10 @@
 # Zcash public-testnet path — status (2026-11-28)
 
+> **Archived.** Moved to `docs/archive/` on 2026-12-10. This records what
+> was claimed at the time; it is not current status. See
+> [`../STATUS.md`](../STATUS.md) and [`README.md`](README.md). Relative links
+> below may not resolve after the move.
+
 ## Current disposition
 
 The Zcash public-testnet experiment is **decommissioned on `nuncio-vultr`** and

@@ -10,11 +10,11 @@ truth when needed.
 **Milestone 1 (done): Hacktoberfest 2026 — Week 1: Touch Grass.** An
 offline, open-weight field identifier with a tamper-evident ecological
 logbook — submitted October 11, 2026. The entry period and the record of
-what was filed live in [`BUILD.md`](BUILD.md) and [`archive/`](archive/).
+what was filed live in [`archive/`](archive/).
 
 **Milestone 2 (done): ECATHON — a Zcash privacy hackathon.** The privacy gap
 the Week 1 build left open became a shielded anchor and selective-disclosure
-build. Full historical plan in [`ECATHON.md`](ECATHON.md); post-submission
+build. Full historical plan in [`archive/ECATHON.md`](archive/ECATHON.md); post-submission
 work is marked in [`STATUS.md`](STATUS.md).
 
 **Milestone 3 (strategy): QIE Reality Receipts.** The proposed product is an
@@ -239,7 +239,7 @@ two-source truth table is domain-agnostic and unchanged:
 ## Leave for later
 
 - Shielded field rewards in TAZ (promoted to the ECATHON build window —
-  see [ECATHON.md](ECATHON.md)).
+  see [archive/ECATHON.md](archive/ECATHON.md)).
 - Micro-credits / incentives for verified observations.
 - Webhook alerts on status flip (mismatch → page, not poll).
 - Signed, anchored audit summaries fed back to the commons.

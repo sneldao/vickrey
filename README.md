@@ -173,7 +173,7 @@ The first commit was **2026-10-06**, within the documented Sep 28 – Oct 28
 build window. The verification, disclosure, recovery and deployment work
 dated **2026-10-30 is post-submission work**. It must not be represented as
 part of the code available before the Oct 28 deadline.
-Historical plan: [docs/ECATHON.md](docs/ECATHON.md).
+Historical plan: [ECATHON](docs/archive/ECATHON.md).
 
 ## Run it locally
 
@@ -229,6 +229,7 @@ explicitly, pass `anchor=public`:
 
 ## Docs
 
+- [docs/README.md](docs/README.md) — the map of the doc tree.
 - [docs/STATUS.md](docs/STATUS.md) — **the** honest table. Start here.
 - [docs/OPS.md](docs/OPS.md) — runbook: local demos, Fly deploy, Atlas/Tavily
   gotchas, seeding, the ledger API, tests.
@@ -236,12 +237,9 @@ explicitly, pass `anchor=public`:
   design, competitors, risks, interop.
 - [docs/REALITY_RECEIPTS.md](docs/REALITY_RECEIPTS.md) — the agentic
   ground-truth direction, local demo slice and proposed QIE integration.
-- [docs/GNO_TAVERN.md](docs/GNO_TAVERN.md) — the Gno.land plan: a sealed-bid
-  second-price auction realm (Gnome Tavern hackathon, closes 2026-12-18).
-  Design only; nothing built.
-- [docs/ECATHON.md](docs/ECATHON.md) — historical Zcash hackathon plan.
-- [docs/ZANCHOR_API.md](docs/ZANCHOR_API.md) — the pinned wire contract between the field client / explorer and the shielded anchor service.
-- [docs/TESTNET.md](docs/TESTNET.md) — the public-testnet path: Zebra + compat wallet syncing
+- [docs/GNO_TAVERN.md](docs/GNO_TAVERN.md) — the Gnome Tavern auction: a
+  sealed-bid second-price realm, live on the Onyx testnet and submitted as
+  [BUIDL 53849](https://dorahacks.io/build/53849).
 - [docs/PRIVACY.md](docs/PRIVACY.md) — the threat model: the timing mitigation with its numbers, the residual leaks named, and the questions still open.
 - [docs/DISCLOSURE_DESIGN.md](docs/DISCLOSURE_DESIGN.md) — implemented sharing flow and its trust limits.
 - [docs/DEPLOY_DEMO.md](docs/DEPLOY_DEMO.md) — combined site, private regtest service, and recovery runbook.
@@ -251,9 +249,9 @@ explicitly, pass `anchor=public`:
 - [docs/film/ecathon/](docs/film/ecathon/) — the 92 s ECATHON submission film source (HyperFrames): it seals its own narration hash through zanchor (`SEAL.json`); renders and media are not committed.
 - `scripts/seed_ledger.mjs` — refill a ledger's board from the sample walk, under a visible `sample-walk` flow (every deploy resets it; see OPS.md).
 - [docs/BRAND.md](docs/BRAND.md) — the seal narrative, colour and type system.
-- [docs/BUILD.md](docs/BUILD.md) — build log (history; status moved to STATUS.md).
-- [docs/archive/](docs/archive/) — the Hacktoberfest Week 1 submission record
-  and partner/prize plan, kept as filed on October 11, 2026.
+- [docs/archive/](docs/archive/) — closed work, kept as filed: Hacktoberfest
+  Week 1, ECATHON, the QIE-era status table, and the decommissioned anchor
+  service.
 
 ## References
 

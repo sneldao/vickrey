@@ -1,5 +1,10 @@
 # ECATHON — shield the anchor
 
+> **Archived.** Moved to `docs/archive/` on 2026-12-10. This records what
+> was claimed at the time; it is not current status. See
+> [`../STATUS.md`](../STATUS.md) and [`README.md`](README.md). Relative links
+> below may not resolve after the move.
+
 _Historical ECATHON material. Improvements made on 2026-10-30 are post-submission work and must not be represented as written before the 2026-10-28 deadline._
 
 **Zcash privacy hackathon. Submission due 2026-10-28 23:59 UTC.**

@@ -1,5 +1,10 @@
 # zanchor API reference
 
+> **Archived.** Moved to `docs/archive/` on 2026-12-10. This records what
+> was claimed at the time; it is not current status. See
+> [`../STATUS.md`](../STATUS.md) and [`README.md`](README.md). Relative links
+> below may not resolve after the move.
+
 The wire contract of `services/zanchor` (the shielded anchor service) as
 implemented. This file is the reference for the field client and explorer;
 when the service changes, this file changes with it.

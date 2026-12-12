@@ -115,8 +115,9 @@ Realm deployed and live on testnet ✓ (GPAS verdict: passed) · genuine Gno
 component ✓ · public repo with README ✓ · demo video ✓ · front end a judge can
 use without a wallet ✓
 
-**Mainnet.** Deployment is prepared: `realm/README.md` holds the runbook, the
-measured ~3.0 GNOT deposit and the exact commands. It is funds-gated — the
+**Mainnet.** Deployment is prepared: `realm/README.md` holds the runbook with
+measured numbers (30.1M gas simulated; storage deposit budgeted at 4 GNOT,
+locked not spent) and the exact commands. It is funds-gated — the
 2026-12-11 rule requires `gnoland-1`, and mainnet GNOT has no faucet. This line
 will be replaced with the mainnet gnoweb link and realm path as soon as the
 deployment lands.

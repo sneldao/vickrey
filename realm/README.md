@@ -129,8 +129,10 @@ export PATH="$HOME/.gno/bin:$PATH"
 gnokey query bank/balances/<your-g1-address> -remote https://rpc.gno.land:443
 gnokey query auth/accounts/<your-g1-address> -remote https://rpc.gno.land:443
 
-# 0b. stage a clean package: the test file is not needed on chain and would
-#     cost ~2 GNOT of deposit (Onyx shipped it — check with `$download`)
+# 0b. stage a clean package: the test file is not needed on chain. Onyx
+#     shipped it (check `$download`), and its effect on the deposit is not
+#     separately measurable, so dropping it is the cheap way to keep the
+#     unknown small.
 rm -rf /tmp/ah3-mainnet && mkdir -p /tmp/ah3-mainnet
 cp realm/auctionhouse3/auctionhouse3.gno realm/auctionhouse3/gnomod.toml /tmp/ah3-mainnet/
 
@@ -138,7 +140,7 @@ cp realm/auctionhouse3/auctionhouse3.gno realm/auctionhouse3/gnomod.toml /tmp/ah
 gnokey maketx addpkg \
   -remote https://rpc.gno.land:443 -chainid gnoland-1 \
   -pkgpath "gno.land/r/<your-g1-address>/auctionhouse3" \
-  -pkgdir /tmp/ah3-mainnet -gas-fee 20000ugnot -gas-wanted 20000000 \
+  -pkgdir /tmp/ah3-mainnet -gas-fee 45000ugnot -gas-wanted 45000000 \
   -simulate only vickrey
 
 # 2. deploy
@@ -146,39 +148,48 @@ gnokey maketx addpkg \
   -remote https://rpc.gno.land:443 -chainid gnoland-1 \
   -pkgpath "gno.land/r/<your-g1-address>/auctionhouse3" \
   -pkgdir /tmp/ah3-mainnet -max-deposit 6000000ugnot \
-  -gas-fee 20000ugnot -gas-wanted 20000000 vickrey
+  -gas-fee 45000ugnot -gas-wanted 45000000 vickrey
 ```
 
-**Cost (mainnet params, measured 2026-12-12).** Gas floor is `1ugnot/1000gas`,
-so a deploy of this size costs a few thousand ugnot. The storage deposit
-dominates: 100ugnot per byte, measured for a realm of this shape rather than
-guessed. The deployed Onyx realm reports `storage: 39510, deposit: 3951000`
-through `vm/qstorage` after three auctions and five bids; the package component
-of that is ~30,000 bytes, so plan on **~3.0 GNOT locked** at `addpkg` — and note
-that the Onyx deploy shipped `auctionhouse3_test.gno` too, which is why step 0b
-stages a clean directory. The deposit is locked, not spent. Two quirks worth
-knowing, both learned the hard way on testnet:
+**Cost (measured 2026-12-12, not estimated).** Gas floor is `1ugnot/1000gas`.
+A source-only `addpkg` of this realm used **30,143,965 gas** in simulation
+(suggested 31.7M with margin), so `-gas-wanted 20000000` — the earlier figure
+in this runbook — would have failed with _out of gas_. Pass 45M.
+
+The storage deposit dominates and is locked, not spent. `vm/qstorage` reports
+the three deployed realms at `deposit: 3228100`, `3972300` and `4233600`
+(3.23–4.23 GNOT); these include post-deploy state, so the deploy-time component
+is at the low end. **Budget 4 GNOT** and let the simulate step print the exact
+number for your account before broadcasting. Three quirks, all learned the hard
+way on testnet:
 
 - The stated `-gas-fee` is **charged as given**, not refunded down to the
-  amount used. Set it near `gas-wanted/1000` (e.g. `-gas-fee 20000ugnot` for
-  `-gas-wanted 20000000ugnot`), never generously.
+  amount used. Set it near `gas-wanted/1000` (e.g. `-gas-fee 45000ugnot` for
+  `-gas-wanted 45000000ugnot`), never generously.
 - The storage flag is `-max-deposit`, not `-deposit`. It caps what the realm
-  may lock per transaction; the chain default is 100 GNOT, which is more than
-  enough here.
-
-The chain's default deposit cap is 100 GNOT, so `-max-deposit` only needs to
-sit above the measured deposit.
+  may lock per transaction; the chain default is 100 GNOT.
+- **Onyx parks new packages inert.** A fresh `addpkg` returns `OK!` and then
+  404s on gnoweb with `status: "inert", reason: "waiting for a package approver
+to enable it"` until someone sends `MsgEnablePackage`
+  (`CodeSubmissionPolicy == "inert"` in `vm` params). `auctionhouse3` is
+  `status: "live"`, so it was enabled. If `gnoland-1` runs the same policy, the
+  deploy is not finished when the tx lands — check
+  `vm/qpkgmeta_json` for `"status":"live"` and, if it is inert, ask in
+  `#gnome-tavern-hackathon` for an enable before the deadline rather than
+  waiting on it.
 
 After deploy:
 
-1. Seed one open auction with a short window so a settled receipt exists before
+1. Confirm the package is live, not inert:
+   `curl -s '<rpc>/abci_query?path="vm/qpkgmeta_json"&data="<base64 path>"'`.
+2. Seed one open auction with a short window so a settled receipt exists before
    judging (mainnet blocks are ~1s; 100/100-block windows settle in minutes).
-2. Switch the judge-facing front end to mainnet: `apps/auction/app.js` holds the
+3. Switch the judge-facing front end to mainnet: `apps/auction/app.js` holds the
    `RPC`, `REALM`, gnoweb base and the printed `-chainid`/`-remote`.
-3. In DoraHacks → My BUIDLs → your build → Edit → Details, put the two required
+4. In DoraHacks → My BUIDLs → your build → Edit → Details, put the two required
    lines at the top: `Mainnet deployment link: …` and
    `Mainnet realm or package path: …`.
-4. Update `docs/STATUS.md` and the front-door links.
+5. Update `docs/STATUS.md` and the front-door links.
 
 ## The API
 

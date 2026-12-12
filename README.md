@@ -33,9 +33,12 @@ current model integration uses a reachable server.
 > one and _Crack the wax_ shows the reveal.
 >
 > **What is proven.** `auctionhouse` settled three auctions by rule on Onyx
-> (heights 1732647–1733148); the front-door `auctionhouse3` holds a settled
-> receipt (a 1.5 GNOT bid won and was paid the 2.5 GNOT second price) and an
-> open auction. The deployed realm matches `realm/auctionhouse3/auctionhouse3.gno`.
+> (heights 1732647–1733148); the front-door `auctionhouse3` holds two settled
+> receipts and an open auction. The newest, #3, was opened, sealed twice,
+> revealed and settled by three freshly generated addresses at heights
+> 1805263–1805355, with `Close` called by an address holding no bid: a 1.2 GNOT
+> bid won and was paid the 2.5 GNOT second price. The deployed realm matches
+> `realm/auctionhouse3/auctionhouse3.gno`.
 > **What is not.** Testnet GNOT has no value; no external address has bid yet;
 > payout privacy is not claimed; the bridge to Reality Receipts is direction,
 > not a shipped integration. Mainnet deployment is required by the 2026-12-11

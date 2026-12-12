@@ -41,13 +41,50 @@ per auction.
 | Salt brute force              | Recovering a sealed amount from the commitment                  | Bid space is enumerable, so the salt carries the entropy: minimum 16 characters enforced                                                                    | `TestRevealBid_Guards` short-salt branch                |
 | Phantom payments              | Realm "sees" coins from a crafted caller                        | `requireUserCall`: `cur.Previous().IsUserCall()` — `OriginSend` describes a real receipt only for direct EOA calls (same pattern as the atomicswap example) | guard in `CreateAuction`/`CommitBid`                    |
 
+## Storage and gas budget
+
+Storage is a deposit of 100ugnot per byte, locked (not spent) when a message
+adds state. It is paid **by the caller** out of the caller's own balance and
+moved to a deposit address derived from the realm path
+(`gno.DeriveStorageDepositCryptoAddr`); the realm's account is not charged. The
+one exception is `addpkg`, where the publisher pays for the package itself.
+
+The figures below are measured on Onyx, not estimated — `STORAGE DELTA` from
+the broadcast receipt, and `vm/qstorage` for the running total:
+
+| What                                   | Measured bytes | Deposit locked at 100ugnot/byte | Paid by      |
+| -------------------------------------- | -------------- | ------------------------------- | ------------ |
+| `CreateAuction` (one record + bid map) | 3,902          | 390,200 ugnot                   | the sponsor  |
+| `CommitBid` (one `Bid` + map node)     | 1,315–1,361    | ~135,000 ugnot                  | that bidder  |
+| `RevealBid` / `Close`                  | ~0             | 0 (value updates in place)      | nobody       |
+| Package at `addpkg` (`.gno` + `_test`) | ~30,000        | ~3.0 GNOT                       | the deployer |
+
+The package figure is the honest range read from the deployed realm
+(`vm/qstorage` reports 39,510 bytes after three auctions and five bids, so the
+deploy-time component is ~30,000 bytes). Simulate with
+`gnokey maketx addpkg -simulate only` against the target network for the exact
+number before deploying. Gas at the floor price (`1ugnot/1000gas`) is small: a
+`CreateAuction` used 8.4 Mgas, a `CommitBid` ~8.4 Mgas. Note that the stated
+`-gas-fee` is charged as given, so set it to `gas_wanted/1000` rather than
+over-funding it, and pass `-max-deposit` (the flag is `-max-deposit`, not
+`-deposit`) to cap the storage deposit per call.
+
+The per-auction bid map is bounded at `maxBiddersPerAuction = 64`, so a single
+auction cannot grow without limit — but at ~1.3 kB per bid that is ~85 kB, i.e.
+~8.5 GNOT of locked deposit, before the cap bites. Nothing prunes settled
+auctions: each keeps its record and bids, and that deposit stays locked until a
+future version adds an archive path (premortem A6).
+
 ## Known limits (open, deliberate)
 
-- **Unbounded state.** `Auction.bids` grows with the bidder count; nothing
-  prunes settled auctions. Bound the map (64) or archive closed auctions
-  before mainnet — tracked in the premortem (A6). On testnet, with 3–5 bids
-  per auction, this is not exploitable; on mainnet it would be a storage-rent
-  griefing vector, not a fund-safety one.
+- **State is bounded per auction, not pruned.** `Auction.bids` is capped at
+  `maxBiddersPerAuction = 64` (a 65th commit is rejected), so one auction
+  cannot be grown without limit. Nothing prunes _settled_ auctions, though:
+  each keeps its record and bids and the deposit stays locked. Measured cost is
+  ~390k ugnot per auction and ~135k ugnot per bid, so the worst case is
+  ~8.5 GNOT per auction. That is a storage-rent griefing vector, not a
+  fund-safety one, and it is bounded per auction rather than unbounded; an
+  archive path is tracked in the premortem (A6).
 - **Reveal-order leak.** Reveal transactions are public and sequential: the
   second revealer knows the first's price. This is inherent to on-chain
   commit–reveal; the commit window is what protects the _bids_, not the

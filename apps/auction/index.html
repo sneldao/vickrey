@@ -80,6 +80,12 @@
           bidding your honest cost is the winning play. Sealed in secret,
           settled by a rule: no operator, no admin key.
         </p>
+        <p class="lede muted small">
+          This is the price-discovery layer Vickrey is built around: when an
+          agent cannot settle a claim from the internet, it pays a field
+          observer — and a sealed-bid, second-price auction is how that
+          observation gets priced. Direction, not a shipped integration.
+        </p>
         <div class="hero-actions">
           <a class="btn primary" id="live-cta" href="#bid"
             >Place a sealed bid</a
@@ -137,9 +143,12 @@
         <div id="bid-body">
           <p class="why-bid">
             <strong>Why bid?</strong> The GNOT is testnet money and worth
-            nothing. The record is worth something: one external address, one
-            sealed commitment, one block height, kept forever. You would be the
-            first person outside this realm to put the rule to the test.
+            nothing. The record is worth something: one sealed commitment, one
+            block height, kept forever. Every address can play — auction #3 was
+            opened, sealed, revealed and settled by three freshly generated
+            addresses. Their GNOT came from our own testnet account, so that
+            proves access, not independence: the first bid from a stranger is
+            still the one that would count.
           </p>
 
           <p class="muted small" id="bid-cap">—</p>
@@ -198,9 +207,9 @@
             <li>
               <strong>Seal it.</strong>
               <span class="muted small"
-                >Open the commit form on gnoweb and paste the commitment, with
-                the bond attached — or copy the same call for your
-                terminal.</span
+                >The button opens gnoweb's commit form with the commitment
+                already filled in: attach the bond and sign — or copy the same
+                call for your terminal.</span
               >
               <div class="hero-actions">
                 <a

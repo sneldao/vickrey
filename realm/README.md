@@ -110,6 +110,76 @@ gnokey maketx call -remote https://rpc.onyx.testnets.gno.land:443 -chainid onyx-
 Testnet block time is about a second, so use larger windows there (e.g.
 60/60 blocks) than the local demo's 6/6.
 
+## Deploy to mainnet (`gnoland-1`)
+
+**Required for Gnome Tavern judging** since the 2026-12-11 rule update: builds
+must be live on Gno.land mainnet to be eligible for judging and prizes. Realms
+are immutable at a path, and `auctionhouse3` does not exist on mainnet yet, so
+it deploys to the same path it holds on Onyx.
+
+Mainnet has no faucet, and transfers are unlocked, so GNOT must be transferred
+in. The Gnome Tavern organisers sent a deployment grant to each testnet
+deployer address (one payment per address); the second and final batch closes
+2026-12-16 01:00 UTC.
+
+```bash
+export PATH="$HOME/.gno/bin:$PATH"
+
+# 0. confirm the grant arrived and the account exists
+gnokey query bank/balances/<your-g1-address> -remote https://rpc.gno.land:443
+gnokey query auth/accounts/<your-g1-address> -remote https://rpc.gno.land:443
+
+# 0b. stage a clean package: the test file is not needed on chain and would
+#     cost ~2 GNOT of deposit (Onyx shipped it — check with `$download`)
+rm -rf /tmp/ah3-mainnet && mkdir -p /tmp/ah3-mainnet
+cp realm/auctionhouse3/auctionhouse3.gno realm/auctionhouse3/gnomod.toml /tmp/ah3-mainnet/
+
+# 1. estimate gas + storage deposit, no broadcast
+gnokey maketx addpkg \
+  -remote https://rpc.gno.land:443 -chainid gnoland-1 \
+  -pkgpath "gno.land/r/<your-g1-address>/auctionhouse3" \
+  -pkgdir /tmp/ah3-mainnet -gas-fee 20000ugnot -gas-wanted 20000000 \
+  -simulate only vickrey
+
+# 2. deploy
+gnokey maketx addpkg \
+  -remote https://rpc.gno.land:443 -chainid gnoland-1 \
+  -pkgpath "gno.land/r/<your-g1-address>/auctionhouse3" \
+  -pkgdir /tmp/ah3-mainnet -max-deposit 6000000ugnot \
+  -gas-fee 20000ugnot -gas-wanted 20000000 vickrey
+```
+
+**Cost (mainnet params, measured 2026-12-12).** Gas floor is `1ugnot/1000gas`,
+so a deploy of this size costs a few thousand ugnot. The storage deposit
+dominates: 100ugnot per byte, measured for a realm of this shape rather than
+guessed. The deployed Onyx realm reports `storage: 39510, deposit: 3951000`
+through `vm/qstorage` after three auctions and five bids; the package component
+of that is ~30,000 bytes, so plan on **~3.0 GNOT locked** at `addpkg` — and note
+that the Onyx deploy shipped `auctionhouse3_test.gno` too, which is why step 0b
+stages a clean directory. The deposit is locked, not spent. Two quirks worth
+knowing, both learned the hard way on testnet:
+
+- The stated `-gas-fee` is **charged as given**, not refunded down to the
+  amount used. Set it near `gas-wanted/1000` (e.g. `-gas-fee 20000ugnot` for
+  `-gas-wanted 20000000ugnot`), never generously.
+- The storage flag is `-max-deposit`, not `-deposit`. It caps what the realm
+  may lock per transaction; the chain default is 100 GNOT, which is more than
+  enough here.
+
+The chain's default deposit cap is 100 GNOT, so `-max-deposit` only needs to
+sit above the measured deposit.
+
+After deploy:
+
+1. Seed one open auction with a short window so a settled receipt exists before
+   judging (mainnet blocks are ~1s; 100/100-block windows settle in minutes).
+2. Switch the judge-facing front end to mainnet: `apps/auction/app.js` holds the
+   `RPC`, `REALM`, gnoweb base and the printed `-chainid`/`-remote`.
+3. In DoraHacks → My BUIDLs → your build → Edit → Details, put the two required
+   lines at the top: `Mainnet deployment link: …` and
+   `Mainnet realm or package path: …`.
+4. Update `docs/STATUS.md` and the front-door links.
+
 ## The API
 
 ```go

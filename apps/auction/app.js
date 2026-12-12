@@ -3,15 +3,19 @@
 // markdown shapes parsed below are stable per deployment.
 
 const RPC = "https://rpc.onyx.testnets.gno.land:443";
+// Second endpoint tried only if the first is unreachable; the page used to drop
+// to the snapshot whenever the Onyx RPC blipped.
+const RPCS = [RPC, "https://rpc.latest.testnets.gno.land:443"];
 const REALM =
   "gno.land/r/g1jntjtn86cve7uxwjaq0zx09ly3m5yzswgs62vq/auctionhouse3";
 const REALM_URL =
   "https://onyx.testnets.gno.land/r/" + REALM.slice("gno.land/r/".length);
 
-// Fallback snapshot (captured 2026-12-09, height 1739019) so the page never
-// looks broken if the RPC is unreachable; the footer says when this is used.
+// Fallback snapshot, regenerated from the live realm (height 1805368) so the
+// page never looks broken if the RPC is unreachable; the footer says when this
+// is used. Rebuild it with the same Render() parser when the chain moves on.
 const SNAPSHOT = {
-  height: 1739019,
+  height: 1805368,
   auctions: [
     {
       id: 1,
@@ -20,8 +24,8 @@ const SNAPSHOT = {
       phase: "commit",
       escrow: 3000000,
       depositMin: 100000,
-      commitEnd: 2238857,
-      revealEnd: 2239857,
+      commitEnd: 2238981,
+      revealEnd: 2239981,
       bids: [],
       settlement: null,
     },
@@ -37,18 +41,21 @@ const SNAPSHOT = {
       bids: [
         {
           bidder: "g16pels3jg3na9rxvskklj3ngqj7alctay7jq3q9",
-          amount: 3500000,
+          commitment: "bba6a018724d",
           deposit: 1000000,
+          amount: 3500000,
         },
         {
           bidder: "g1c4sx9e7ld6szardewwvz6s7c8a9jquggtcvjgz",
-          amount: 2500000,
+          commitment: "0fba7a6b5d89",
           deposit: 1000000,
+          amount: 2500000,
         },
         {
           bidder: "g1g6g47r5ryt4cpp2qgkdmsk8nk78zvng36v67lx",
-          amount: 1500000,
+          commitment: "468478d471db",
           deposit: 1000000,
+          amount: 1500000,
         },
       ],
       settlement: {
@@ -56,6 +63,36 @@ const SNAPSHOT = {
         paid: 2500000,
         forfeited: 0,
         refunded: 1500000,
+      },
+    },
+    {
+      id: 3,
+      description:
+        "Real task: photograph the frost on the Hackney Marshes pitch at first light. Sealed bids; lowest wins the second price.",
+      phase: "settled",
+      escrow: 3000000,
+      depositMin: 200000,
+      commitEnd: 1805303,
+      revealEnd: 1805343,
+      bids: [
+        {
+          bidder: "g16y0uststugaaut0ps45zdzysag82zu8ptp0qh3",
+          commitment: "860144a1a711",
+          deposit: 300000,
+          amount: 1200000,
+        },
+        {
+          bidder: "g1g6ecn5xls7rnu03avmvl56sml4gr6q3047qg9e",
+          commitment: "4dc2cce57ff7",
+          deposit: 300000,
+          amount: 2500000,
+        },
+      ],
+      settlement: {
+        winner: "g16y0uststugaaut0ps45zdzysag82zu8ptp0qh3",
+        paid: 2500000,
+        forfeited: 0,
+        refunded: 500000,
       },
     },
   ],
@@ -77,26 +114,42 @@ function b64decode(str) {
   return new TextDecoder().decode(bytes);
 }
 
+let liveRpc = null;
+
 async function qeval(expr) {
-  const res = await fetch(RPC, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      jsonrpc: "2.0",
-      id: 1,
-      method: "abci_query",
-      params: { path: "vm/qeval", data: b64(REALM + "." + expr) },
-    }),
+  const body = JSON.stringify({
+    jsonrpc: "2.0",
+    id: 1,
+    method: "abci_query",
+    params: { path: "vm/qeval", data: b64(REALM + "." + expr) },
   });
-  if (!res.ok) throw new Error("RPC " + res.status);
-  const json = await res.json();
-  const base = json?.result?.response?.ResponseBase;
-  if (!base) throw new Error("bad RPC response");
-  if (base.Error)
-    throw new Error(
-      "query error: " + (base.Error.message || JSON.stringify(base.Error)),
-    );
-  return b64decode(base.Data || "");
+  let lastErr = null;
+  // Try the last endpoint that worked first, then the rest. The testnet RPC
+  // has been intermittently unreachable; a dead host should not drop the page
+  // to the snapshot while another is live.
+  for (const endpoint of [...new Set([liveRpc, ...RPCS].filter(Boolean))]) {
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body,
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!res.ok) throw new Error("RPC " + res.status);
+      const json = await res.json();
+      const base = json?.result?.response?.ResponseBase;
+      if (!base) throw new Error("bad RPC response");
+      if (base.Error)
+        throw new Error(
+          "query error: " + (base.Error.message || JSON.stringify(base.Error)),
+        );
+      liveRpc = endpoint;
+      return b64decode(base.Data || "");
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error("RPC unreachable");
 }
 
 // Response frames look like `("commit" string)`; pull the last quoted value
@@ -218,6 +271,20 @@ function renderLive(state) {
     return;
   }
   const sealed = liveAuction.bids.length;
+  // The freshest settled receipt, so the page can point at money that actually
+  // moved without hardcoding anything: if it is newer than the open auction,
+  // quote its real numbers.
+  const newestSettled = auctions
+    .filter((a) => a.settlement)
+    .sort((a, b) => b.id - a.id)[0];
+  const justSettled =
+    newestSettled && newestSettled.id > liveAuction.id ? newestSettled : null;
+  const winnerBid = justSettled
+    ? justSettled.bids
+        .map((b) => b.amount)
+        .filter((x) => x !== null)
+        .sort((x, y) => x - y)[0]
+    : null;
   body.innerHTML = `
     <div class="auction-card">
       <div>
@@ -234,6 +301,12 @@ function renderLive(state) {
         <a class="btn primary" href="#bid">Place a sealed bid</a>
         <a class="btn ghost" href="${REALM_URL}:${liveAuction.id}" target="_blank" rel="noreferrer">Open the realm ↗</a>
       </div>
+      ${sealed === 0 ? `<p class="muted small" style="margin:10px 0 0">No seal yet — be the first address outside this realm to put the rule to the test.</p>` : ""}
+      ${
+        justSettled
+          ? `<p class="muted small" style="margin:10px 0 0">Auction #${justSettled.id} just settled: a ${gnot(winnerBid)} bid won and was paid <b>${gnot(justSettled.settlement.paid)}</b> — the second price. <a href="#receipts">See the receipt</a>.</p>`
+          : ""
+      }
     </div>`;
 }
 
@@ -300,7 +373,7 @@ function renderStats(state) {
   const how =
     "Counted from this realm's state over the public RPC — no indexer, no operator number.";
   const who = state.live
-    ? " Every bidder so far is one of the realm's own testnet accounts; no external participant has bid yet."
+    ? " Three rounds, six addresses: the newest was opened, sealed and settled entirely by addresses generated for it — funded from our own testnet account, so it proves access rather than independence."
     : ` Shown from the ${SNAPSHOT.height} snapshot because the RPC was unreachable; the live realm is ${REALM_URL}.`;
   document.getElementById("stats-note").textContent = how + who;
 }
@@ -316,6 +389,31 @@ function renderStats(state) {
 const BID_STORE = "vickrey.sealedbid.v1";
 
 const el = (id) => document.getElementById(id);
+
+// Deep-link into gnoweb's action form with the arguments prefilled. gnoweb
+// names each GET parameter after the function's parameter, so the commitment
+// (or the reveal amount and salt) arrives already in the field and the bidder
+// only attaches the bond and signs. Verified against the live realm:
+// …$help&func=CommitBid&id=N&commitment=<hex> renders value="<hex>".
+function actionUrl(id, fn, params) {
+  const qs = Object.entries(params)
+    .filter(([, v]) => v !== undefined && v !== null && v !== "")
+    .map(([k, v]) => `${k}=${encodeURIComponent(v)}`)
+    .join("&");
+  return `${REALM_URL}:${id}$help&func=${fn}${qs ? "&" + qs : ""}`;
+}
+
+function bidLinks(a, commitment, amount, salt) {
+  el("bid-seal-link").href = actionUrl(a.id, "CommitBid", {
+    id: a.id,
+    commitment,
+  });
+  el("bid-reveal-link").href = actionUrl(a.id, "RevealBid", {
+    id: a.id,
+    amount,
+    salt,
+  });
+}
 
 function genSalt() {
   const bytes = new Uint8Array(18);
@@ -426,8 +524,8 @@ function renderBid(state) {
   el("bid-task").textContent = `Auction #${a.id} · ${a.description}`;
   el("bid-cap").textContent =
     `Ceiling ${gnot(a.escrow)} · bond at least ${gnot(a.depositMin)} — returned when you reveal.`;
-  el("bid-seal-link").href = `${REALM_URL}:${a.id}$help&func=CommitBid`;
-  el("bid-reveal-link").href = `${REALM_URL}:${a.id}$help&func=RevealBid`;
+  el("bid-seal-link").href = actionUrl(a.id, "CommitBid", { id: a.id });
+  el("bid-reveal-link").href = actionUrl(a.id, "RevealBid", { id: a.id });
 
   const saved = loadSecret(a.id);
   if (saved) {
@@ -467,6 +565,7 @@ async function updateBid() {
     out.textContent = "—";
     out.classList.remove("ready");
     copy.forEach((b) => (b.disabled = true));
+    bidLinks(a); // bare forms: no half-filled arguments to sign
     return;
   }
 
@@ -478,6 +577,7 @@ async function updateBid() {
   hint.classList.remove("warn");
   hint.textContent = `Seals ${gnot(amount)}. Win and you are paid the second-lowest bid — never less than this.`;
   copy.forEach((b) => (b.disabled = false));
+  bidLinks(a, commitment, amount, salt);
 
   saveSecret(a.id, { amount, salt, commitment, at: Date.now() });
   const note = el("bid-saved");

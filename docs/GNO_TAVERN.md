@@ -11,6 +11,12 @@ Submitted to the hackathon as [BUIDL 53849](https://dorahacks.io/build/53849).
 | Source    | [`realm/auctionhouse3/`](../realm/auctionhouse3/), runbook in [`realm/README.md`](../realm/README.md)                                                       |
 | Films     | 59 s walkthrough <https://youtu.be/LL6YIwrm9B0> · 26 s narrated <https://youtu.be/lEfNt6TCYYE> · 15 s vertical <https://www.youtube.com/shorts/IZnXSQ0vfbw> |
 
+> **2026-12-11 rule update — mainnet is now required.** Builds must be deployed
+> on Gno.land mainnet (`gnoland-1`) to be eligible for judging and prizes; the
+> deadline is unchanged. The realm is live and hardened on Onyx, and the
+> migration is a deploy plus a front-end RPC switch, not a rewrite — commands
+> and cost in [`realm/README.md`](../realm/README.md#deploy-to-mainnet-gnoland-1).
+
 ## The mechanism
 
 A sponsor opens a task and escrows a payout ceiling. Bidders seal what the task
@@ -31,13 +37,15 @@ different price than they sealed, forfeits their bond to the sponsor.
 
 ## Evidence
 
-| Claim                                      | Evidence                                                                                                                                                                                                                                   |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Realm is live and renders in gnoweb        | Deployed at heights 1732647+ (first realm), then `auctionhouse2`, then the hardened `auctionhouse3` now used as the front door                                                                                                             |
-| Three auctions settled by rule             | #2: seals 3/4/2 GNOT, winner paid the 3 GNOT second price, 7 GNOT refunded, all bonds returned. #1: a silent seal forfeited 1 GNOT to the sponsor. #3: nobody revealed — 3 GNOT forfeited, escrow returned intact. Heights 1732647–1733148 |
-| Mechanism is correct under test            | 13/13 tests, lint clean: phases, seal mismatch (a wrong attempt does not consume the seal), sponsor-bid ban, bond minimum, tie-break, escrow cap, forfeits, render states                                                                  |
-| Hardened against known Gno attack patterns | [`SECURITY.md`](../realm/auctionhouse3/SECURITY.md): deterministic render, no pointer leaks, markdown escaping, `cur.IsCurrent` guard on settlement, 64-bidder cap                                                                         |
-| A judge can see it without a wallet        | The front end reads the Onyx RPC directly, replays the ceremony, and falls back to a labelled snapshot if the RPC is unreachable                                                                                                           |
+| Claim                                      | Evidence                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Realm is live and renders in gnoweb        | Deployed at heights 1732647+ (first realm), then `auctionhouse2`, then the hardened `auctionhouse3` now used as the front door                                                                                                                                                                                                                                                    |
+| Four auctions settled by rule              | `auctionhouse` heights 1732647–1733148: #2 seals 3/4/2 GNOT, winner paid the 3 GNOT second price, 7 GNOT refunded; #1 a silent seal forfeited 1 GNOT; #3 nobody revealed, 3 GNOT forfeited, escrow returned intact. Front door `auctionhouse3`: #2 paid the 2.5 GNOT second price, #3 (heights 1805263–1805355) settled 1.2/2.5 GNOT — winner paid 2.5, 0.5 refunded, no forfeits |
+| Anyone can play, start to finish           | Auction #3 on `auctionhouse3` was opened, sealed twice, revealed and settled by three addresses generated for it, and `Close` was called by an address with no bid. Their GNOT came from our own testnet account, so this proves access, not independence                                                                                                                         |
+| Storage and gas are measured, not guessed  | `vm/qstorage` on the deployed realm: 39,510 bytes → 3.95 GNOT locked. Broadcast receipts: `CreateAuction` +3,902 bytes (390,200 ugnot), `CommitBid` +1,315–1,361 bytes (~135,000 ugnot), `Close` +65 bytes. Mainnet deploy ≈ 3.0 GNOT                                                                                                                                             |
+| Mechanism is correct under test            | 13/13 tests, lint clean: phases, seal mismatch (a wrong attempt does not consume the seal), sponsor-bid ban, bond minimum, tie-break, escrow cap, forfeits, render states                                                                                                                                                                                                         |
+| Hardened against known Gno attack patterns | [`SECURITY.md`](../realm/auctionhouse3/SECURITY.md): deterministic render, no pointer leaks, markdown escaping, `cur.IsCurrent` guard on settlement, 64-bidder cap                                                                                                                                                                                                                |
+| A judge can see it without a wallet        | The front end reads the Onyx RPC directly, replays the ceremony, and falls back to a labelled snapshot if the RPC is unreachable                                                                                                                                                                                                                                                  |
 
 Two Gno quirks are recorded in [`realm/README.md`](../realm/README.md): the
 stdlib `sort` package has no `sort.Slice`, and `gnodev` advances roughly two

@@ -14,6 +14,34 @@ shielded demo uses a private regtest chain; it is not a mainnet or
 public-testnet deployment. On-phone, offline identification is planned; the
 current model integration uses a reachable server.
 
+## Gnome Tavern build — the live auction (active)
+
+> **Judges: start here.** A sealed-bid, second-price auction realm in pure Gno,
+> live on the Onyx testnet, settled by rule with real transactions.
+>
+> - **Realm (gnoweb):** <https://onyx.testnets.gno.land/r/g1jntjtn86cve7uxwjaq0zx09ly3m5yzswgs62vq/auctionhouse3>
+> - **Front end:** <https://sneldao.github.io/vickrey/auction/> — reads the
+>   realm live, computes the bid seal in the browser, and opens gnoweb with the
+>   commitment already filled in.
+> - **Film (26 s, narrated):** <https://youtu.be/lEfNt6TCYYE>
+> - **Source, 13 tests, threat table:** [`realm/auctionhouse3/`](realm/auctionhouse3/)
+> - **Full write-up:** [docs/GNO_TAVERN.md](docs/GNO_TAVERN.md)
+>
+> **Try it in 60 seconds.** Open the front end, type a price, and press _Open
+> the commit form_: the seal arrives pre-filled, you attach the bond and sign
+> in the wallet. With no auction open, the _Receipts_ panel replays a settled
+> one and _Crack the wax_ shows the reveal.
+>
+> **What is proven.** `auctionhouse` settled three auctions by rule on Onyx
+> (heights 1732647–1733148); the front-door `auctionhouse3` holds a settled
+> receipt (a 1.5 GNOT bid won and was paid the 2.5 GNOT second price) and an
+> open auction. The deployed realm matches `realm/auctionhouse3/auctionhouse3.gno`.
+> **What is not.** Testnet GNOT has no value; no external address has bid yet;
+> payout privacy is not claimed; the bridge to Reality Receipts is direction,
+> not a shipped integration. Mainnet deployment is required by the 2026-12-11
+> rule and is prepared but funds-gated — see
+> [`realm/README.md`](realm/README.md#deploy-to-mainnet-gnoland-1).
+
 ## QIE Hackathon 3.0 — closed, did not place
 
 > **Result (2026-12-10): no award.** The write-up of what the winning projects

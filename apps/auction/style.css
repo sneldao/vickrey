@@ -201,6 +201,7 @@ h1 em {
   color: var(--pencil);
   margin: 0 0 30px;
   max-width: 78ch;
+  overflow-wrap: anywhere;
 }
 @media (max-width: 620px) {
   .stats {
@@ -296,6 +297,9 @@ h1 em {
 }
 .small {
   font-size: 13px;
+}
+#snapshot-note {
+  overflow-wrap: anywhere;
 }
 
 .live-body {

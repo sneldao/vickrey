@@ -1,6 +1,11 @@
 # Gnome Tavern — copy for the resubmission
 
-> **Status: ready to file. Not yet filed.** The organiser's rule is that a build
+> **Status: filed 2026-12-12 to the existing BUIDL (dorahacks.io/build/53849) via
+> ego-browser: Details rewritten, description updated, Save confirmed
+> ("Updated 1 min ago"). The separate new-build resubmission was not needed —
+> the rule says the newest submission is judged; the improved copy is live on
+> the existing build. Remaining: replace the Mainnet lines with the real
+> deployment link once GNOT lands.** The organiser's rule is that a build
 > that missed the first screening "may submit an improved version as a new
 > build", and the newest submission replaces the earlier one
 > ([hackathon page](https://dorahacks.io/hackathon/gnome-tavern/detail)).

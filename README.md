@@ -1,5 +1,55 @@
 # Vickrey
 
+## The Auction House — the Gno.land build (active)
+
+**A sealed-bid, second-price auction for bounded real-world tasks — live on
+Gno.land's Onyx testnet, with money escrowed and settled by rule.** A sponsor
+posts a task and locks a payout ceiling. Observers seal what they would charge
+by publishing only a hash. When the commit window closes, the bids open
+together; the lowest bid wins and is paid the second-lowest price. There is no
+operator withdrawal path and no admin key in settlement.
+
+- **Use it:** <https://sneldao.github.io/vickrey/auction/> — connects Adena,
+  switches to Onyx, computes the seal locally, signs commit/reveal directly,
+  and lets any wallet open a new task auction.
+- **Realm:** <https://onyx.testnets.gno.land/r/g1jntjtn86cve7uxwjaq0zx09ly3m5yzswgs62vq/auctionhouse3>
+- **Source, tests, threat table:** [`realm/auctionhouse3/`](realm/auctionhouse3/)
+- **Film:** <https://youtu.be/lEfNt6TCYYE>
+- **Hackathon write-up:** [docs/GNO_TAVERN.md](docs/GNO_TAVERN.md)
+
+### Try it in 60 seconds
+
+1. Open the front end and connect Adena. The page offers to switch Adena to
+   the Onyx testnet.
+2. Use the faucet link for free test GNOT; the page copies your address when
+   you open it.
+3. Either place a sealed bid on the live task or open your own task auction.
+   The app always attaches the auction's minimum bond, so the deposit does not
+   narrow down your price.
+4. Without a wallet, press _Crack the wax_ to replay a settled auction from
+   chain state and compare the numbers with the realm itself.
+
+### What is proven
+
+`auctionhouse` settled three auctions by rule on Onyx (heights
+1732647–1733148). The hardened front-door `auctionhouse3` holds two settled
+receipts and an open auction. The newest, #3, was opened, sealed twice,
+revealed and settled by three freshly generated addresses at heights
+1805263–1805355, with `Close` called by an address holding no bid: a 1.2 GNOT
+bid won and was paid the 2.5 GNOT second price. The deployed realm matches
+`realm/auctionhouse3/auctionhouse3.gno`; the front end reads realm state
+directly over the public RPC.
+
+### Honest limits
+
+Testnet GNOT has no value. No external address has bid yet. Payout privacy is
+not claimed: reveals are public by construction. The bridge to Reality
+Receipts is direction, not a shipped integration. Mainnet deployment is
+required by the 2026-12-11 Gnome Tavern rule and is prepared but funds-gated —
+see [`realm/README.md`](realm/README.md#deploy-to-mainnet-gnoland-1).
+
+## Wider product context
+
 **Receipts for real life.** Vickrey is being developed as an agentic
 ground-truth layer: a claim is checked against remote evidence first, and
 when that is not enough, a bounded field task would pay a human observer for a
@@ -13,37 +63,6 @@ signature locally, then ask the anchor service to check the memo. The
 shielded demo uses a private regtest chain; it is not a mainnet or
 public-testnet deployment. On-phone, offline identification is planned; the
 current model integration uses a reachable server.
-
-## Gnome Tavern build — the live auction (active)
-
-> **Judges: start here.** A sealed-bid, second-price auction realm in pure Gno,
-> live on the Onyx testnet, settled by rule with real transactions.
->
-> - **Realm (gnoweb):** <https://onyx.testnets.gno.land/r/g1jntjtn86cve7uxwjaq0zx09ly3m5yzswgs62vq/auctionhouse3>
-> - **Front end:** <https://sneldao.github.io/vickrey/auction/> — reads the
->   realm live, computes the bid seal in the browser, and opens gnoweb with the
->   commitment already filled in.
-> - **Film (26 s, narrated):** <https://youtu.be/lEfNt6TCYYE>
-> - **Source, 13 tests, threat table:** [`realm/auctionhouse3/`](realm/auctionhouse3/)
-> - **Full write-up:** [docs/GNO_TAVERN.md](docs/GNO_TAVERN.md)
->
-> **Try it in 60 seconds.** Open the front end, type a price, and press _Open
-> the commit form_: the seal arrives pre-filled, you attach the bond and sign
-> in the wallet. With no auction open, the _Receipts_ panel replays a settled
-> one and _Crack the wax_ shows the reveal.
->
-> **What is proven.** `auctionhouse` settled three auctions by rule on Onyx
-> (heights 1732647–1733148); the front-door `auctionhouse3` holds two settled
-> receipts and an open auction. The newest, #3, was opened, sealed twice,
-> revealed and settled by three freshly generated addresses at heights
-> 1805263–1805355, with `Close` called by an address holding no bid: a 1.2 GNOT
-> bid won and was paid the 2.5 GNOT second price. The deployed realm matches
-> `realm/auctionhouse3/auctionhouse3.gno`.
-> **What is not.** Testnet GNOT has no value; no external address has bid yet;
-> payout privacy is not claimed; the bridge to Reality Receipts is direction,
-> not a shipped integration. Mainnet deployment is required by the 2026-12-11
-> rule and is prepared but funds-gated — see
-> [`realm/README.md`](realm/README.md#deploy-to-mainnet-gnoland-1).
 
 ## QIE Hackathon 3.0 — closed, did not place
 
@@ -105,8 +124,8 @@ saw; Reality Receipts settles whether to pay; neither yet discovers what the
 task is _worth_. The Gno.land realm (Gnome Tavern hackathon on DoraHacks,
 submissions close 2026-12-18) makes the project's name literal: a sealed-bid,
 second-price **auction realm** — commit in secret, pay the second price, truth
-is the winning strategy. It is **live on the Onyx testnet** with three
-auctions settled by rule
+is the winning strategy. It is **live on the Onyx testnet** with two
+settled receipts and an open auction
 ([open the board](https://onyx.testnets.gno.land/r/g1jntjtn86cve7uxwjaq0zx09ly3m5yzswgs62vq/auctionhouse3);
 [demo film](https://youtu.be/lEfNt6TCYYE)), tested and documented in
 [`realm/`](realm/README.md) and [docs/GNO_TAVERN.md](docs/GNO_TAVERN.md),

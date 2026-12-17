@@ -85,6 +85,12 @@ future version adds an archive path (premortem A6).
   ~8.5 GNOT per auction. That is a storage-rent griefing vector, not a
   fund-safety one, and it is bounded per auction rather than unbounded; an
   archive path is tracked in the premortem (A6).
+- **Deposit-size leak is constrained by the app, not yet by the realm.** The
+  realm accepts any bond above the auction minimum, so a terminal user could
+  choose a deposit correlated with their price. The judge-facing app always
+  sends the auction minimum for every bid, making deposits uniform in the
+  intended flow. Protocol-level fixed or banded bonds are a v4 design change;
+  they are not silently retrofitted into immutable `auctionhouse3`.
 - **Reveal-order leak.** Reveal transactions are public and sequential: the
   second revealer knows the first's price. This is inherent to on-chain
   commit–reveal; the commit window is what protects the _bids_, not the

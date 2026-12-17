@@ -26,7 +26,7 @@ jobs:
           node-version: 24
       - name: Syntax check
         run: |
-          for file in apps/field/*.js apps/field/*.mjs apps/explorer/*.js apps/explorer/*.mjs apps/receipts/*.js apps/receipts/*.mjs; do
+          for file in apps/field/*.js apps/field/*.mjs apps/explorer/*.js apps/explorer/*.mjs apps/receipts/*.js apps/receipts/*.mjs apps/auction/*.js apps/auction/*.mjs; do
             [ -e "$file" ] || continue
             node --check "$file"
           done

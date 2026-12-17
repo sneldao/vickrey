@@ -10,6 +10,10 @@ const REALM =
   "gno.land/r/g1jntjtn86cve7uxwjaq0zx09ly3m5yzswgs62vq/auctionhouse3";
 const REALM_URL =
   "https://onyx.testnets.gno.land/r/" + REALM.slice("gno.land/r/".length);
+const CHAIN_ID = "onyx-1";
+const CHAIN_NAME = "Gno.land Onyx testnet";
+const GAS_FEE_UGNOT = 1000000n;
+const STORAGE_RESERVE_UGNOT = 500000n;
 
 // Fallback snapshot, regenerated from the live realm (height 1805368) so the
 // page never looks broken if the RPC is unreachable; the footer says when this
@@ -116,12 +120,12 @@ function b64decode(str) {
 
 let liveRpc = null;
 
-async function qeval(expr) {
+async function postRpc(path, data) {
   const body = JSON.stringify({
     jsonrpc: "2.0",
     id: 1,
     method: "abci_query",
-    params: { path: "vm/qeval", data: b64(REALM + "." + expr) },
+    params: { path, data },
   });
   let lastErr = null;
   // Try the last endpoint that worked first, then the rest. The testnet RPC
@@ -144,12 +148,24 @@ async function qeval(expr) {
           "query error: " + (base.Error.message || JSON.stringify(base.Error)),
         );
       liveRpc = endpoint;
-      return b64decode(base.Data || "");
+      return base;
     } catch (err) {
       lastErr = err;
     }
   }
   throw lastErr || new Error("RPC unreachable");
+}
+
+async function qeval(expr) {
+  const base = await postRpc("vm/qeval", b64(REALM + "." + expr));
+  return b64decode(base.Data || "");
+}
+
+async function balanceOf(addr) {
+  const base = await postRpc(`bank/balances/${addr}`, "");
+  const text = base.Data ? b64decode(base.Data) : "";
+  const m = text.match(/(\d+)ugnot/);
+  return m ? BigInt(m[1]) : 0n;
 }
 
 // Response frames look like `("commit" string)`; pull the last quoted value
@@ -257,9 +273,9 @@ function renderLive(state) {
   const auctions = state.auctions;
   LIVE = auctions;
 
-  const liveAuction = auctions.find(
-    (a) => a.phase === "commit" || a.phase === "reveal",
-  );
+  const liveAuction =
+    auctions.find((a) => a.phase === "closing") ||
+    auctions.find((a) => a.phase === "commit" || a.phase === "reveal");
   tag.textContent = liveAuction
     ? phaseLabel(liveAuction.phase)
     : "no auction open";
@@ -298,7 +314,7 @@ function renderLive(state) {
         <span>${liveAuction.phase === "commit" ? "commits close at" : "reveals close at"} <b>height ${liveAuction.phase === "commit" ? liveAuction.commitEnd : liveAuction.revealEnd}</b></span>
       </div>
       <div class="hero-actions" style="margin-top:2px">
-        <a class="btn primary" href="#bid">Place a sealed bid</a>
+        ${liveAuction.phase === "closing" ? `<button class="btn primary" type="button" data-settle-id="${liveAuction.id}">Settle auction with Adena</button>` : `<a class="btn primary" href="#bid">Place a sealed bid</a>`}
         <a class="btn ghost" href="${REALM_URL}:${liveAuction.id}" target="_blank" rel="noreferrer">Open the realm ↗</a>
       </div>
       ${sealed === 0 ? `<p class="muted small" style="margin:10px 0 0">No seal yet — be the first address outside this realm to put the rule to the test.</p>` : ""}
@@ -376,6 +392,183 @@ function renderStats(state) {
     ? " Three rounds, six addresses: the newest was opened, sealed and settled entirely by addresses generated for it — funded from our own testnet account, so it proves access rather than independence."
     : ` Shown from the ${SNAPSHOT.height} snapshot because the RPC was unreachable; the live realm is ${REALM_URL}.`;
   document.getElementById("stats-note").textContent = how + who;
+}
+
+let account = null;
+let accountBalance = null;
+let onboardSeq = 0;
+
+function adenaWallet() {
+  if (!window.adena)
+    throw new Error(
+      "Adena wallet not found. Install it from adena.app, then reload this page.",
+    );
+  return window.adena;
+}
+
+async function ensureAdenaNetwork(w) {
+  const first = await w.GetNetwork();
+  if (first?.type === "WALLET_LOCKED")
+    throw new Error("Adena is locked. Unlock it, then try again.");
+  if (first?.data?.chainId !== CHAIN_ID) {
+    const switched = await w.SwitchNetwork(CHAIN_ID);
+    if (switched?.status !== "success") {
+      await w.AddNetwork({
+        chainId: CHAIN_ID,
+        chainName: CHAIN_NAME,
+        rpcUrl: RPC,
+      });
+      await w.SwitchNetwork(CHAIN_ID);
+    }
+    const net = (await w.GetNetwork())?.data;
+    if (net?.chainId !== CHAIN_ID)
+      throw new Error(
+        `Switch Adena to ${CHAIN_ID} first; it is on ${net?.chainId || "an unknown network"}.`,
+      );
+  }
+  account = (await w.GetAccount()).data;
+  await refreshAccountBalance().catch(() => {
+    accountBalance = null;
+  });
+  updateWalletUI();
+  return account;
+}
+
+async function connectWallet() {
+  const w = adenaWallet();
+  await w.AddEstablish("The Auction House");
+  return ensureAdenaNetwork(w);
+}
+
+async function refreshAccountBalance() {
+  if (!account?.address) return null;
+  accountBalance = await balanceOf(account.address);
+  return accountBalance;
+}
+
+function updateWalletUI() {
+  const btn = el("connect-wallet");
+  const who = el("wallet-who");
+  if (!btn || !who) return;
+  if (account?.address) {
+    btn.textContent = "Connected";
+    who.textContent = `${short(account.address)} · ${CHAIN_ID}`;
+  } else {
+    btn.textContent = window.adena ? "Connect Adena" : "Get Adena";
+    who.textContent = "";
+  }
+  updateActionButtons();
+}
+
+function openAdenaInstall() {
+  window.open("https://adena.app", "_blank", "noopener");
+}
+
+function setTxStatus(text, kind = "") {
+  const out = el("tx-status");
+  out.hidden = false;
+  out.textContent = text;
+  out.className = `tx-status ${kind}`.trim();
+}
+
+async function signRealmCall(func, args, sendUgnot, label) {
+  if (account?.address) await ensureAdenaNetwork(adenaWallet());
+  else await connectWallet();
+  const send = BigInt(sendUgnot || 0);
+  if (send > 0n) {
+    const bal = await refreshAccountBalance().catch(() => null);
+    const required = send + GAS_FEE_UGNOT + STORAGE_RESERVE_UGNOT;
+    if (bal !== null && bal < required)
+      throw new Error(
+        `Not enough test GNOT for ${label}: the payment plus gas and a conservative storage allowance is about ${gnot(Number(required))}. Use the faucet, then try again.`,
+      );
+  }
+  const w = adenaWallet();
+  setTxStatus(`Sign “${label}” in Adena…`);
+  const res = await w.DoContract({
+    messages: [
+      {
+        type: "/vm.m_call",
+        value: {
+          caller: account.address,
+          send: send ? `${send}ugnot` : "",
+          pkg_path: REALM,
+          func,
+          args: args.map(String),
+        },
+      },
+    ],
+    gasFee: Number(GAS_FEE_UGNOT),
+    gasWanted: 30000000,
+    memo: "vickrey auction house",
+  });
+  if (res?.status !== "success")
+    throw new Error(res.message || res.data?.message || "Transaction rejected");
+  setTxStatus(`${label} broadcast. Refreshing the chain state…`, "good");
+  setTimeout(() => refreshAuctionState({ fallback: false }), 2500);
+  return res.data;
+}
+
+function onboardStoreGet(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw === null ? fallback : JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+}
+
+function onboardStoreSet(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {}
+}
+
+async function drawOnboard() {
+  const box = el("onboard");
+  if (!box) return;
+  const seq = ++onboardSeq;
+  if (onboardStoreGet("vickrey.onboard.hidden", false)) {
+    box.hidden = true;
+    return;
+  }
+  const hasAdena = !!window.adena;
+  let funded = false;
+  if (account?.address) {
+    const bal = await refreshAccountBalance().catch(() => null);
+    if (seq !== onboardSeq) return;
+    funded = bal !== null && bal >= GAS_FEE_UGNOT * 2n;
+    el("onboard-fund-copy").textContent = funded
+      ? `${gnot(Number(bal))} ready to use.`
+      : `Paste ${short(account.address)} into the faucet; clicking the faucet link copies it.`;
+  } else {
+    el("onboard-fund-copy").textContent = "Get free test GNOT from the faucet.";
+  }
+  const setStep = (id, done, text) => {
+    const row = el(id);
+    row.classList.toggle("done", done);
+    row.querySelector(".onboard-state").textContent =
+      `${done ? "✓ " : ""}${text}`;
+  };
+  setStep(
+    "onboard-install",
+    hasAdena,
+    hasAdena ? "Adena installed" : "1. Install Adena",
+  );
+  setStep(
+    "onboard-connect",
+    !!account,
+    account ? `Connected to ${CHAIN_ID}` : "2. Connect to Onyx",
+  );
+  setStep(
+    "onboard-fund",
+    funded,
+    funded ? "3. Test GNOT ready" : "3. Get free test GNOT",
+  );
+  el("onboard-connect-btn").hidden = !!account || !hasAdena;
+  box.hidden = hasAdena && account && funded;
+  if (hasAdena && account && funded)
+    onboardStoreSet("vickrey.onboard.hidden", true);
 }
 
 // --- The bid panel ----------------------------------------------------------
@@ -488,6 +681,48 @@ function saveSecret(id, secret) {
 
 let bidAuction = null;
 let bidSeq = 0;
+let bidValid = false;
+
+function myBidInAuction(a) {
+  if (!account?.address || !a) return null;
+  return a.bids.find((b) => b.bidder === account.address) || null;
+}
+
+function updateActionButtons() {
+  const seal = el("bid-seal-wallet");
+  const reveal = el("bid-reveal-wallet");
+  if (!seal || !reveal) return;
+  const a = bidAuction;
+  const mine = myBidInAuction(a);
+  const saved = a ? loadSecret(a.id) : null;
+  const localSealed =
+    account?.address && saved?.sealed && saved.bidder === account.address;
+  const hasSealed = !!mine || !!localSealed;
+  const phase = a?.phase;
+  seal.disabled = true;
+  reveal.disabled = true;
+  seal.textContent = account
+    ? "Sign commit with Adena"
+    : "Connect & sign commit";
+  reveal.textContent = account
+    ? "Sign reveal with Adena"
+    : "Connect & sign reveal";
+  if (!a || !bidValid) return;
+  if (phase === "commit") {
+    if (hasSealed) {
+      seal.textContent = "Seal already on chain";
+    } else {
+      seal.disabled = false;
+    }
+  }
+  if (phase === "reveal" && hasSealed) {
+    if (mine?.amount !== null && mine?.amount !== undefined) {
+      reveal.textContent = "Reveal already on chain";
+    } else {
+      reveal.disabled = false;
+    }
+  }
+}
 
 function bidInputs() {
   return {
@@ -510,6 +745,8 @@ function renderBid(state) {
     off.hidden = false;
     tag.textContent = "no auction open";
     tag.className = "tag pencil";
+    updateActionButtons();
+    drawOnboard();
     return;
   }
 
@@ -523,9 +760,14 @@ function renderBid(state) {
 
   el("bid-task").textContent = `Auction #${a.id} · ${a.description}`;
   el("bid-cap").textContent =
-    `Ceiling ${gnot(a.escrow)} · bond at least ${gnot(a.depositMin)} — returned when you reveal.`;
+    `Ceiling ${gnot(a.escrow)} · bond ${gnot(a.depositMin)} attached by this app — returned when you reveal.`;
   el("bid-seal-link").href = actionUrl(a.id, "CommitBid", { id: a.id });
   el("bid-reveal-link").href = actionUrl(a.id, "RevealBid", { id: a.id });
+
+  const prior = loadSecret(a.id);
+  const mine = myBidInAuction(a);
+  if (mine && prior && !prior.sealed)
+    saveSecret(a.id, { ...prior, sealed: true, bidder: account.address });
 
   const saved = loadSecret(a.id);
   if (saved) {
@@ -535,7 +777,12 @@ function renderBid(state) {
     el("bid-amount").value = (a.escrow / 2e6).toFixed(3);
     el("bid-salt").value = genSalt();
   }
+  const locked = !!saved?.sealed;
+  el("bid-amount").readOnly = locked;
+  el("bid-salt").readOnly = locked;
+  el("bid-resalt").disabled = locked;
   updateBid();
+  drawOnboard();
 }
 
 async function updateBid() {
@@ -560,12 +807,14 @@ async function updateBid() {
     problem = "The salt must be at least 16 characters.";
 
   if (problem) {
+    bidValid = false;
     hint.textContent = problem;
     hint.classList.add("warn");
     out.textContent = "—";
     out.classList.remove("ready");
     copy.forEach((b) => (b.disabled = true));
     bidLinks(a); // bare forms: no half-filled arguments to sign
+    updateActionButtons();
     return;
   }
 
@@ -579,11 +828,154 @@ async function updateBid() {
   copy.forEach((b) => (b.disabled = false));
   bidLinks(a, commitment, amount, salt);
 
-  saveSecret(a.id, { amount, salt, commitment, at: Date.now() });
+  bidValid = true;
+  const prior = loadSecret(a.id);
+  if (!prior?.sealed)
+    saveSecret(a.id, {
+      amount,
+      salt,
+      commitment,
+      sealed: false,
+      bidder: null,
+      at: Date.now(),
+    });
   const note = el("bid-saved");
   note.hidden = false;
-  note.textContent =
-    "Price and salt are saved in this browser and nowhere else. Copy them somewhere you trust before you seal — a seal you cannot reveal forfeits the bond.";
+  note.textContent = prior?.sealed
+    ? "Your sealed price and salt are locked in this browser. Changing the form now will not overwrite them; reveal with the sealed values."
+    : "Draft price and salt are saved in this browser and nowhere else. They become locked here when you sign the commit — a seal you cannot reveal forfeits the bond.";
+  updateActionButtons();
+}
+
+async function signSeal() {
+  try {
+    if (!window.adena) {
+      openAdenaInstall();
+      return;
+    }
+    if (!bidAuction || !bidValid) return;
+    const { amount, salt, commitment } = bidInputs();
+    await signRealmCall(
+      "CommitBid",
+      [bidAuction.id, commitment],
+      bidAuction.depositMin,
+      "sealed bid",
+    );
+    saveSecret(bidAuction.id, {
+      amount,
+      salt,
+      commitment,
+      sealed: true,
+      bidder: account.address,
+      at: Date.now(),
+    });
+    el("bid-amount").readOnly = true;
+    el("bid-salt").readOnly = true;
+    el("bid-resalt").disabled = true;
+    updateActionButtons();
+    updateBid();
+  } catch (err) {
+    setTxStatus(err.message || String(err), "error");
+  }
+}
+
+async function signReveal() {
+  try {
+    if (!window.adena) {
+      openAdenaInstall();
+      return;
+    }
+    if (!bidAuction || !bidValid) return;
+    const { amount, salt } = bidInputs();
+    await signRealmCall(
+      "RevealBid",
+      [bidAuction.id, amount, salt],
+      0,
+      "bid reveal",
+    );
+    updateActionButtons();
+  } catch (err) {
+    setTxStatus(err.message || String(err), "error");
+  }
+}
+
+function positiveBlocks(raw) {
+  const n = Number(String(raw).trim());
+  return Number.isSafeInteger(n) && n >= 10 ? n : null;
+}
+
+function createInputs() {
+  return {
+    description: el("create-description").value.trim(),
+    ceiling: toUgnot(el("create-ceiling").value),
+    bond: toUgnot(el("create-bond").value),
+    commitBlocks: positiveBlocks(el("create-commit-blocks").value),
+    revealBlocks: positiveBlocks(el("create-reveal-blocks").value),
+  };
+}
+
+function validateCreate() {
+  const v = createInputs();
+  if (v.description.length < 12)
+    return { error: "Describe the task in at least 12 characters." };
+  if (!v.ceiling) return { error: "Enter a positive payout ceiling in GNOT." };
+  if (!v.bond) return { error: "Enter a positive minimum bond in GNOT." };
+  if (v.bond >= v.ceiling)
+    return {
+      error: "The minimum bond should be smaller than the payout ceiling.",
+    };
+  if (!v.commitBlocks || !v.revealBlocks)
+    return {
+      error:
+        "Commit and reveal windows must be integers of at least 10 blocks.",
+    };
+  return { value: v };
+}
+
+function createCommand() {
+  const check = validateCreate();
+  if (check.error) return check.error;
+  const v = check.value;
+  return gnokeyCall(
+    "CreateAuction",
+    [v.description, v.commitBlocks, v.revealBlocks, v.bond],
+    v.ceiling,
+  );
+}
+
+async function signSettle(id) {
+  try {
+    if (!window.adena) {
+      openAdenaInstall();
+      return;
+    }
+    await signRealmCall("Close", [id], 0, `settlement of auction #${id}`);
+  } catch (err) {
+    setTxStatus(err.message || String(err), "error");
+  }
+}
+
+async function signCreateAuction() {
+  const check = validateCreate();
+  if (check.error) {
+    setTxStatus(check.error, "error");
+    return;
+  }
+  const v = check.value;
+  try {
+    if (!window.adena) {
+      openAdenaInstall();
+      return;
+    }
+    await signRealmCall(
+      "CreateAuction",
+      [v.description, v.commitBlocks, v.revealBlocks, v.bond],
+      v.ceiling,
+      "task auction",
+    );
+  } catch (err) {
+    setTxStatus(err.message || String(err), "error");
+  }
 }
 
 async function copyText(text, btn) {
@@ -619,6 +1011,47 @@ function revealCommand() {
   return gnokeyCall("RevealBid", [String(a.id), String(amount), salt]);
 }
 
+function wireWallet() {
+  el("connect-wallet").addEventListener("click", async () => {
+    if (!window.adena) {
+      window.open("https://adena.app", "_blank", "noopener");
+      return;
+    }
+    try {
+      await connectWallet();
+      drawOnboard();
+    } catch (err) {
+      setTxStatus(err.message || String(err), "error");
+    }
+  });
+  el("onboard-connect-btn").addEventListener("click", async () => {
+    try {
+      await connectWallet();
+      drawOnboard();
+    } catch (err) {
+      setTxStatus(err.message || String(err), "error");
+    }
+  });
+  el("onboard-hide").addEventListener("click", () => {
+    onboardStoreSet("vickrey.onboard.hidden", true);
+    el("onboard").hidden = true;
+  });
+  el("onboard-faucet").addEventListener("click", () => {
+    if (account?.address)
+      navigator.clipboard?.writeText(account.address).catch(() => {});
+  });
+  el("create-auction-wallet").addEventListener("click", signCreateAuction);
+  el("create-copy-command").addEventListener("click", (e) => {
+    const check = validateCreate();
+    if (check.error) {
+      setTxStatus(check.error, "error");
+      return;
+    }
+    copyText(createCommand(), e.currentTarget);
+  });
+  el("create-form").addEventListener("submit", (ev) => ev.preventDefault());
+}
+
 function wireBid() {
   el("bid-form").addEventListener("submit", (e) => e.preventDefault());
   ["bid-amount", "bid-salt"].forEach((id) =>
@@ -637,6 +1070,8 @@ function wireBid() {
   el("bid-copy-reveal").addEventListener("click", (e) =>
     copyText(revealCommand(), e.currentTarget),
   );
+  el("bid-seal-wallet").addEventListener("click", signSeal);
+  el("bid-reveal-wallet").addEventListener("click", signReveal);
 }
 
 // --- Ceremony ---------------------------------------------------------------
@@ -724,26 +1159,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // --- Boot -------------------------------------------------------------------
 
-async function boot() {
-  document.getElementById("crack").addEventListener("click", crackTheWax);
-  document.getElementById("reset").addEventListener("click", () => {
-    if (ceremony) renderCeremony(ceremony);
-  });
-  wireBid();
-
-  let state = null;
-  try {
-    state = await loadLive();
-    document.getElementById("snapshot-note").textContent =
-      "Read live from the Onyx testnet RPC.";
-  } catch (err) {
-    state = { auctions: SNAPSHOT.auctions, live: false };
-    document.getElementById("snapshot-note").textContent =
-      `Snapshot fallback (height ${SNAPSHOT.height}) — the RPC was unreachable from this browser. ` +
-      `Live realm: ${REALM_URL}`;
-    console.warn("falling back to snapshot:", err);
-  }
-
+function renderState(state) {
   renderLive(state);
   renderBid(state);
   renderReceipts(state);
@@ -753,6 +1169,50 @@ async function boot() {
   document.getElementById("height-label").textContent = state.live
     ? "· read live from the chain"
     : "· snapshot fallback";
+}
+
+async function refreshAuctionState({ fallback = true } = {}) {
+  let state = null;
+  try {
+    state = await loadLive();
+    document.getElementById("snapshot-note").textContent =
+      "Read live from the Onyx testnet RPC.";
+  } catch (err) {
+    if (!fallback) {
+      setTxStatus(
+        `Transaction broadcast, but the refresh failed: ${err.message || err}`,
+        "error",
+      );
+      throw err;
+    }
+    state = { auctions: SNAPSHOT.auctions, live: false };
+    document.getElementById("snapshot-note").textContent =
+      `Snapshot fallback (height ${SNAPSHOT.height}) — the RPC was unreachable from this browser. ` +
+      `Live realm: ${REALM_URL}`;
+    console.warn("falling back to snapshot:", err);
+  }
+  renderState(state);
+  return state;
+}
+
+async function boot() {
+  document.getElementById("crack").addEventListener("click", crackTheWax);
+  document.getElementById("reset").addEventListener("click", () => {
+    if (ceremony) renderCeremony(ceremony);
+  });
+  wireWallet();
+  wireBid();
+  el("live-body").addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-settle-id]");
+    if (btn) signSettle(Number(btn.dataset.settleId));
+  });
+  updateWalletUI();
+  drawOnboard();
+  setTimeout(() => {
+    updateWalletUI();
+    drawOnboard();
+  }, 1000);
+  await refreshAuctionState();
 }
 
 boot();

@@ -58,10 +58,16 @@
           rel="noreferrer"
           >Source</a
         >
-        <a href="https://youtu.be/LL6YIwrm9B0" target="_blank" rel="noreferrer"
+        <a href="https://youtu.be/lEfNt6TCYYE" target="_blank" rel="noreferrer"
           >Film</a
         >
       </nav>
+      <div class="walletbox">
+        <button class="wallet-btn" id="connect-wallet" type="button">
+          Connect Adena
+        </button>
+        <span class="wallet-who" id="wallet-who"></span>
+      </div>
     </header>
 
     <main id="top">
@@ -74,22 +80,23 @@
           The lowest bid wins.<br />And is paid <em>more than it asked.</em>
         </h1>
         <p class="lede">
-          Bidders seal what a task is worth to them by publishing only a hash.
+          A sponsor posts a bounded real-world task and escrows GNOT.
+          Observers seal what they would charge by publishing only a hash.
           When the wax cracks, the bids open together — and the lowest wins
           <strong>the second-lowest price</strong>, not its own. That is why
           bidding your honest cost is the winning play. Sealed in secret,
           settled by a rule: no operator, no admin key.
         </p>
         <p class="lede muted small">
-          This is the price-discovery layer Vickrey is built around: when an
-          agent cannot settle a claim from the internet, it pays a field
-          observer — and a sealed-bid, second-price auction is how that
-          observation gets priced. Direction, not a shipped integration.
+          Connect Adena, take free test GNOT, and either bid on the live task
+          or open one of your own. The app signs locally; the realm holds the
+          money and the rules.
         </p>
         <div class="hero-actions">
           <a class="btn primary" id="live-cta" href="#bid"
             >Place a sealed bid</a
           >
+          <a class="btn ghost" href="#create">Open a task</a>
           <a class="btn ghost" href="#live">See the live auction</a>
         </div>
       </section>
@@ -125,6 +132,92 @@
         </div>
       </section>
 
+      <section class="panel create" id="create">
+        <div class="panel-head">
+          <h2>Open a task for bids</h2>
+          <span class="tag mint">anyone can sponsor</span>
+        </div>
+        <details class="create-details" id="create-details">
+          <summary>
+            Describe a bounded task, escrow the payout ceiling, and let observers
+            seal what they would charge.
+          </summary>
+          <p class="muted small">
+            The ceiling is escrowed by the realm. Creating the auction also locks
+            roughly 0.4 GNOT of storage deposit on Onyx, in addition to gas;
+            valid bidders are refunded and the unused ceiling returns to you at
+            settlement.
+          </p>
+          <form class="bid-form" id="create-form" autocomplete="off">
+            <label class="field full">
+              <span>Task</span>
+              <textarea
+                id="create-description"
+                rows="3"
+                maxlength="240"
+                placeholder="Photograph the frost on the Hackney Marshes pitch at first light."
+              ></textarea>
+              <small
+                >Make it bounded, observable, and small enough for testnet play.
+                The text is public.</small
+              >
+            </label>
+            <label class="field">
+              <span>Payout ceiling</span>
+              <input
+                id="create-ceiling"
+                type="text"
+                inputmode="decimal"
+                value="3"
+              />
+              <small>In GNOT, escrowed when you create the auction.</small>
+            </label>
+            <label class="field">
+              <span>Minimum bond</span>
+              <input
+                id="create-bond"
+                type="text"
+                inputmode="decimal"
+                value="0.1"
+              />
+              <small>In GNOT. Returned to bidders who reveal.</small>
+            </label>
+            <label class="field">
+              <span>Commit window</span>
+              <input
+                id="create-commit-blocks"
+                type="text"
+                inputmode="numeric"
+                value="7200"
+              />
+              <small>Blocks. On Onyx, 7200 is roughly five hours.</small>
+            </label>
+            <label class="field">
+              <span>Reveal window</span>
+              <input
+                id="create-reveal-blocks"
+                type="text"
+                inputmode="numeric"
+                value="7200"
+              />
+              <small>Blocks. Long enough for bidders to come back.</small>
+            </label>
+          </form>
+          <div class="hero-actions">
+            <button
+              type="button"
+              class="btn primary"
+              id="create-auction-wallet"
+            >
+              Create auction with Adena
+            </button>
+            <button type="button" class="btn ghost" id="create-copy-command">
+              Copy gnokey command
+            </button>
+          </div>
+        </details>
+      </section>
+
       <section class="panel bid" id="bid">
         <div class="panel-head">
           <h2>Place a sealed bid</h2>
@@ -141,14 +234,48 @@
         </div>
 
         <div id="bid-body">
+          <div class="onboard" id="onboard" hidden>
+            <div class="onboard-head">
+              <h3>Three steps to your first sealed bid</h3>
+              <button type="button" class="linky" id="onboard-hide">Hide</button>
+            </div>
+            <ol>
+              <li id="onboard-install">
+                <span class="onboard-state"></span>
+                <span>Install Adena, the Gno.land wallet.</span>
+                <a href="https://adena.app" target="_blank" rel="noreferrer"
+                  >Get Adena ↗</a
+                >
+              </li>
+              <li id="onboard-connect">
+                <span class="onboard-state"></span>
+                <span>Connect and switch to the Onyx testnet.</span>
+                <button type="button" class="linky" id="onboard-connect-btn">
+                  Connect Adena
+                </button>
+              </li>
+              <li id="onboard-fund">
+                <span class="onboard-state"></span>
+                <span id="onboard-fund-copy"
+                  >Get free test GNOT from the faucet.</span
+                >
+                <a
+                  id="onboard-faucet"
+                  href="https://faucet.gno.land"
+                  target="_blank"
+                  rel="noreferrer"
+                  >Open the faucet ↗</a
+                >
+              </li>
+            </ol>
+          </div>
+
           <p class="why-bid">
-            <strong>Why bid?</strong> The GNOT is testnet money and worth
-            nothing. The record is worth something: one sealed commitment, one
-            block height, kept forever. Every address can play — auction #3 was
-            opened, sealed, revealed and settled by three freshly generated
-            addresses. Their GNOT came from our own testnet account, so that
-            proves access, not independence: the first bid from a stranger is
-            still the one that would count.
+            <strong>Why bid?</strong> Because the rule is the artifact: one
+            sealed commitment, one block height, one settlement anybody can
+            verify. The GNOT is testnet money and worth nothing; the public
+            record is the point. This app always attaches the auction's minimum
+            bond, so your deposit does not narrow down your price.
           </p>
 
           <p class="muted small" id="bid-cap">—</p>
@@ -207,13 +334,20 @@
             <li>
               <strong>Seal it.</strong>
               <span class="muted small"
-                >The button opens gnoweb's commit form with the commitment
-                already filled in: attach the bond and sign — or copy the same
-                call for your terminal.</span
+                >Sign the commit directly with Adena. gnoweb and the printed
+                terminal command remain as fallbacks.</span
               >
               <div class="hero-actions">
-                <a
+                <button
+                  type="button"
                   class="btn primary"
+                  id="bid-seal-wallet"
+                  disabled
+                >
+                  Sign commit with Adena
+                </button>
+                <a
+                  class="btn ghost"
                   id="bid-seal-link"
                   href="#"
                   target="_blank"
@@ -237,6 +371,14 @@
                 and the salt. A silent seal forfeits its bond.</span
               >
               <div class="hero-actions">
+                <button
+                  type="button"
+                  class="btn primary"
+                  id="bid-reveal-wallet"
+                  disabled
+                >
+                  Sign reveal with Adena
+                </button>
                 <a
                   class="btn ghost"
                   id="bid-reveal-link"
@@ -257,6 +399,7 @@
             </li>
           </ol>
 
+          <p class="tx-status" id="tx-status" hidden></p>
           <p class="saved-bid" id="bid-saved" hidden></p>
         </div>
       </section>
@@ -320,9 +463,14 @@
             tailor a bid to what they saw; the salt proves the amount.
           </li>
           <li>
-            <strong>You pay the second price.</strong> The lowest bid wins and
-            receives the second-lowest bid. Bid your true cost — overbidding
-            only loses the job, underbidding only loses money.
+            <strong>The winner is paid the second price.</strong> The lowest bid
+            wins and receives the second-lowest bid. Bid your true cost —
+            overbidding only loses the job, underbidding only loses money.
+          </li>
+          <li>
+            <strong>The deposit does not leak the price.</strong> This app sends
+            the same minimum bond for every bid instead of a deposit sized to
+            what you are asking.
           </li>
         </ol>
       </section>
@@ -371,7 +519,9 @@
 
     <footer>
       <p>
-        Testnet only — GNOT here has no value. The realm is immutable at its
+        Testnet only — GNOT here has no value. This is the price-discovery
+        layer Vickrey is built around; the bridge back to Reality Receipts is
+        direction, not a shipped integration. The realm is immutable at its
         path;
         <a
           href="https://github.com/sneldao/vickrey"

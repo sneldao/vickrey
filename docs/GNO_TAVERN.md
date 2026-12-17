@@ -1,8 +1,10 @@
 # Gnome Tavern (Gno.land) — the auction the project is named after
 
 A sealed-bid, second-price procurement auction, written in pure Gno and live on
-the Onyx testnet. Three auctions have settled by rule with real transactions.
-Submitted to the hackathon as [BUIDL 53849](https://dorahacks.io/build/53849).
+the Onyx testnet. Five auctions have settled by rule with real transactions
+across the original realm and the hardened front door. Submitted to the
+hackathon as [BUIDL 53849](https://dorahacks.io/build/53849); the improved
+version now has to be filed as a **new** build to be reconsidered.
 
 |           |                                                                                                                                                             |
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -12,10 +14,12 @@ Submitted to the hackathon as [BUIDL 53849](https://dorahacks.io/build/53849).
 | Films     | 59 s walkthrough <https://youtu.be/LL6YIwrm9B0> · 26 s narrated <https://youtu.be/lEfNt6TCYYE> · 15 s vertical <https://www.youtube.com/shorts/IZnXSQ0vfbw> |
 
 > **2026-12-11 rule update — mainnet is now required.** Builds must be deployed
-> on Gno.land mainnet (`gnoland-1`) to be eligible for judging and prizes; the
-> deadline is unchanged. The realm is live and hardened on Onyx, and the
-> migration is a deploy plus a front-end RPC switch, not a rewrite — commands
-> and cost in [`realm/README.md`](../realm/README.md#deploy-to-mainnet-gnoland-1).
+> on Gno.land mainnet (`gnoland-1`) to be eligible for judging and prizes. The
+> deployer received neither organizer batch, so any deployment before the
+> 2026-12-18 01:00 UTC deadline is owner-self-funded. The realm is live and
+> hardened on Onyx, and the migration is a deploy plus a front-end RPC switch,
+> not a rewrite — commands and cost in
+> [`realm/README.md`](../realm/README.md#deploy-to-mainnet-gnoland-1).
 
 ## The mechanism
 
@@ -40,7 +44,7 @@ different price than they sealed, forfeits their bond to the sponsor.
 | Claim                                      | Evidence                                                                                                                                                                                                                                                                                                                                                                          |
 | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Realm is live and renders in gnoweb        | Deployed at heights 1732647+ (first realm), then `auctionhouse2`, then the hardened `auctionhouse3` now used as the front door                                                                                                                                                                                                                                                    |
-| Four auctions settled by rule              | `auctionhouse` heights 1732647–1733148: #2 seals 3/4/2 GNOT, winner paid the 3 GNOT second price, 7 GNOT refunded; #1 a silent seal forfeited 1 GNOT; #3 nobody revealed, 3 GNOT forfeited, escrow returned intact. Front door `auctionhouse3`: #2 paid the 2.5 GNOT second price, #3 (heights 1805263–1805355) settled 1.2/2.5 GNOT — winner paid 2.5, 0.5 refunded, no forfeits |
+| Five auctions settled by rule              | `auctionhouse` heights 1732647–1733148: #2 seals 3/4/2 GNOT, winner paid the 3 GNOT second price, 7 GNOT refunded; #1 a silent seal forfeited 1 GNOT; #3 nobody revealed, 3 GNOT forfeited, escrow returned intact. Front door `auctionhouse3`: #2 paid the 2.5 GNOT second price, #3 (heights 1805263–1805355) settled 1.2/2.5 GNOT — winner paid 2.5, 0.5 refunded, no forfeits |
 | Anyone can play, start to finish           | Auction #3 on `auctionhouse3` was opened, sealed twice, revealed and settled by three addresses generated for it, and `Close` was called by an address with no bid. Their GNOT came from our own testnet account, so this proves access, not independence                                                                                                                         |
 | Storage and gas are measured, not guessed  | `vm/qstorage` on the deployed realm: 39,510 bytes → 3.95 GNOT locked. Broadcast receipts: `CreateAuction` +3,902 bytes (390,200 ugnot), `CommitBid` +1,315–1,361 bytes (~135,000 ugnot), `Close` +65 bytes. Mainnet deploy ≈ 3.0 GNOT                                                                                                                                             |
 | Mechanism is correct under test            | 13/13 tests, lint clean: phases, seal mismatch (a wrong attempt does not consume the seal), sponsor-bid ban, bond minimum, tie-break, escrow cap, forfeits, render states                                                                                                                                                                                                         |
@@ -64,15 +68,17 @@ by rule, distinct addresses) — and animates the reveal ceremony the realm only
 describes in text. The hero leads with the benefit, not the rule: _the lowest
 bid wins, and is paid more than it asked._
 
-It also carries the only part a bidder has to type. `CommitBid` wants
+It also carries the bidder and sponsor flows. `CommitBid` wants
 `sha256("<ugnot>|<salt>")`, which is why the funnel used to end in a terminal
-and produced no external bids. The **Place a sealed bid** panel now computes
-the commitment in the browser with WebCrypto, generates the salt, keeps both in
-`localStorage` (a seal you cannot reveal forfeits the bond), and prints the
-matching `gnokey` call. The chain still does the work; what is gone is the
-homework between wanting to bid and bidding. Two links deep-link straight to
-`$help&func=CommitBid` and `RevealBid`, and the ceremony — explicitly labelled
-as a replay of a settled auction — ends by pointing at the open one.
+and produced no external bids. The **Place a sealed bid** panel computes the
+commitment in the browser with WebCrypto, generates and preserves the salt,
+connects Adena, switches it to Onyx, and signs commit/reveal directly. The app
+always attaches the auction minimum bond, so deposit size does not narrow down
+the bid. A sponsor can open a new task auction from the same page; settlement
+can also be signed in the browser when a reveal window closes. gnoweb and
+`gnokey` remain documented fallbacks, but they are no longer the primary path.
+The chain still does the work; what is gone is the homework between wanting to
+use the auction and using it.
 
 **The films** are the same three states again, for people who will not click.
 Per-shot provenance, including what is a reconstruction and what is a live
@@ -108,10 +114,11 @@ price-discovery half. Joining them is future work, not a claim.
 
 ## What remains
 
-| #   | Item                                    | Gate                                                                            |
-| --- | --------------------------------------- | ------------------------------------------------------------------------------- |
-| H9  | A real external bid on the open auction | Needs people with Onyx wallets — drafts in [GNO_RETENTION.md](GNO_RETENTION.md) |
-| H10 | Mainnet deploy                          | Needs mainnet GNOT — owner decision, month 1                                    |
+| #   | Item                                    | Gate                                                                                                         |
+| --- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| H9  | A real external bid on the open auction | Needs people with Onyx wallets — drafts in [GNO_RETENTION.md](GNO_RETENTION.md)                              |
+| H10 | Mainnet deploy                          | Needs owner-acquired mainnet GNOT after both organizer batches missed the deployer                           |
+| H11 | Publish and resubmit                    | Push the improved source so Pages updates, then file it as a **new** DoraHacks build with real mainnet lines |
 
 The month-1..6 loop that keeps the realm eligible for the retention pool is in
 [GNO_RETENTION.md](GNO_RETENTION.md).

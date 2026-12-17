@@ -1,0 +1,45 @@
+1
+00:00:00,250 --> 00:00:04,540
+The Auction House. Sealed bids. Second price. On Gno.land.
+
+2
+00:00:04,970 --> 00:00:13,186
+A sponsor escrows GNOT and posts a bounded task.
+Observers seal what they would charge. The lowest bid wins —
+and is paid the second-lowest price.
+
+3
+00:00:13,616 --> 00:00:21,266
+Connect Adena, switch to Onyx, and collect free test GNOT.
+The checklist closes the gap between landing on the page
+and placing a bid.
+
+4
+00:00:21,696 --> 00:00:30,546
+Type an honest price. The commitment is computed locally,
+so the commit carries only a hash. One click hands it to Adena,
+with the auction minimum bond.
+
+5
+00:00:30,976 --> 00:00:39,986
+Anyone can sponsor a bounded task from the same page.
+The ceiling is escrowed by the realm. Valid bidders are refunded,
+and the unused ceiling returns at settlement.
+
+6
+00:00:40,416 --> 00:00:43,800
+These receipts are read from the realm, not mocked.
+
+7
+00:00:43,800 --> 00:00:46,500
+Press the wax and a settled round replays.
+
+8
+00:00:46,500 --> 00:00:50,426
+Two seals open. The 1.2 GNOT bid wins,
+and the rule pays 2.5.
+
+9
+00:00:50,856 --> 00:00:57,146
+Every number can be checked against the immutable realm.
+Open the app, connect a wallet, and test the rule yourself.

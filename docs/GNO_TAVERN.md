@@ -114,11 +114,11 @@ price-discovery half. Joining them is future work, not a claim.
 
 ## What remains
 
-| #   | Item                                    | Gate                                                                                                         |
-| --- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| H9  | A real external bid on the open auction | Needs people with Onyx wallets — drafts in [GNO_RETENTION.md](GNO_RETENTION.md)                              |
-| H10 | Mainnet deploy                          | Needs owner-acquired mainnet GNOT after both organizer batches missed the deployer                           |
-| H11 | Publish and resubmit                    | Push the improved source so Pages updates, then file it as a **new** DoraHacks build with real mainnet lines |
+| #   | Item                                    | Gate                                                                                                                                                                   |
+| --- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| H9  | A real external bid on the open auction | Needs people with Onyx wallets — drafts in [GNO_RETENTION.md](GNO_RETENTION.md)                                                                                        |
+| H10 | Mainnet deploy                          | Closed for this deadline: owner chose not to self-fund after both organizer batches missed the deployer                                                                |
+| H11 | Publish and resubmit                    | Improved source is pushed and Pages is live; remaining handoff is uploading the v4 film and optionally filing a new build, which is not prize-eligible without mainnet |
 
 The month-1..6 loop that keeps the realm eligible for the retention pool is in
 [GNO_RETENTION.md](GNO_RETENTION.md).

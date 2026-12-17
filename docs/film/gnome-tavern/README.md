@@ -1,12 +1,20 @@
 # Gnome Tavern film — "The Auction House"
 
-59 s, 16:9, captions burned in. Plan and reasoning:
-[`../../GNO_TAVERN.md`](../../GNO_TAVERN.md). Render:
-`gnome-tavern-demo.mp4` (not committed — `.gitignore` excludes `*.mp4`,
-same convention as the other films).
+16:9 cuts, captions burned in. Plan and reasoning:
+[`../../GNO_TAVERN.md`](../../GNO_TAVERN.md). Rendered mp4s are not committed —
+`.gitignore` excludes `*.mp4`, same convention as the other films.
 
-Three cuts:
+Cuts:
 
+- **v4 (wallet workflow, 60 s, narrated, captions baked in):**
+  [`auctionhouse-v4-wallet-workflow.mp4`](auctionhouse-v4-wallet-workflow.mp4)
+  (local artifact; mp4s are intentionally not committed). Narration script:
+  [`auctionhouse-v4-script.md`](auctionhouse-v4-script.md); caption sidecar:
+  [`auctionhouse-v4-wallet-workflow.srt`](auctionhouse-v4-wallet-workflow.srt).
+  This is the replacement demo cut for the wallet-native front end: connect,
+  seal locally, direct Adena transaction path, sponsor flow, live receipts,
+  ceremony, and gnoweb verification. It still needs review and upload before
+  the public Film links can point at it.
 - **v3 (vertical, social, 15 s, no voice — music/SFX only):**
   <https://www.youtube.com/shorts/IZnXSQ0vfbw> — **public** as of 2026-12-10,
   so it can be distributed as a Short rather than a link. 1080×1920, built
@@ -15,7 +23,7 @@ Three cuts:
   `2.5 GNOT PAID` stamp for a `1.5 GNOT` bid → end card. Thumbnail:
   [`thumbnail.png`](thumbnail.png).
 
-- **v2 (narrated, current, 26 s):** <https://youtu.be/lEfNt6TCYYE> — cut from
+- **v2 (narrated, previous public cut, 26 s):** <https://youtu.be/lEfNt6TCYYE> — cut from
   the web front end ([apps/auction](../../../apps/auction/)), narration via
   macOS TTS, captions baked per beat. The "what is real" table below
   describes v1; v2 shows the same realm state through the front end.
@@ -23,7 +31,13 @@ Three cuts:
 
 ## What is real, what is authored
 
-Every frame is a screenshot of the **live Onyx testnet deployment** of
+For v4: the app, receipts, ceremony numbers, and gnoweb pages are live chain
+state. The recording environment did not have the real Adena extension, so the
+wallet-facing page state was captured with an Adena-compatible local harness;
+no simulated transaction is shown or claimed as a chain transaction. The exact
+narration and caveat are in [`auctionhouse-v4-script.md`](auctionhouse-v4-script.md).
+
+The table below documents v1. Every frame is a screenshot of the **live Onyx testnet deployment** of
 `gno.land/r/g1jntjtn86cve7uxwjaq0zx09ly3m5yzswgs62vq/auctionhouse` (heights
 1732647–1733148, 2026-12-09). Nothing is mocked, and no frame is a mockup.
 

@@ -9,9 +9,11 @@
 > real.
 >
 > Deadline that matters: **2026-12-18 01:00 UTC**. No more organizer-funded
-> batches will be sent. If this build is entered now, mainnet GNOT has to be
-> acquired and transferred to the deployer address by the owner, and the two
-> Mainnet lines at the top of the Details must be real before saving.
+> batches will be sent. On 2026-12-17 the owner chose **not** to self-fund
+> mainnet GNOT for this rescue window, so this copy is a contingency artifact,
+> not an active instruction to file. If that decision changes, mainnet GNOT has
+> to be acquired and transferred to the deployer address by the owner, and the
+> two Mainnet lines at the top of the Details must be real before saving.
 
 ## Fields
 
@@ -37,6 +39,12 @@ A wallet-native sealed-bid auction for bounded real-world tasks: sponsors escrow
 | Realm   | <https://onyx.testnets.gno.land/r/g1jntjtn86cve7uxwjaq0zx09ly3m5yzswgs62vq/auctionhouse3> |
 
 **Tags** — Crypto / Web3 · DeFi · DAO / Community · DeSci
+
+> **Video handoff.** A replacement 60-second wallet-workflow cut exists locally
+> at `docs/film/gnome-tavern/auctionhouse-v4-wallet-workflow.mp4` (ignored by
+> git, so it will not appear on GitHub). Review and upload it, then replace the
+> Video field and the `Film:` line below with the new YouTube URL. Until that
+> happens the fields intentionally point at the existing public film.
 
 ## Details
 
